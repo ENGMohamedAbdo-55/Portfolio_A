@@ -1,0 +1,628 @@
+export interface ProjectLinkSet {
+  googlePlay?: string;
+  appStore?: string;
+  website?: string;
+  github?: string;
+}
+
+export interface ProjectItem {
+  slug: string;
+  title: string;
+  titleAr: string;
+  subtitle: string;
+  subtitleAr: string;
+  category: string;
+  categoryAr: string;
+  imagesFolder?: string;
+  customPreview?: 'emerald-recycle' | 'indigo-dashboard';
+  shortDescription: string;
+  shortDescriptionAr: string;
+  overview: string;
+  overviewAr: string;
+  role?: string;
+  roleAr?: string;
+  problem?: string;
+  problemAr?: string;
+  solution?: string;
+  solutionAr?: string;
+  problemSolution?: string;
+  problemSolutionAr?: string;
+  architectureNote?: string;
+  architectureNoteAr?: string;
+  keyFeatures: string[];
+  keyFeaturesAr: string[];
+  technologies: string[];
+  links: ProjectLinkSet;
+  isMobileApp: boolean;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  roleAr: string;
+  company: string;
+  companyAr: string;
+  location: string;
+  locationAr: string;
+  period: string;
+  periodAr: string;
+  highlights: { text: string; textAr: string; metric?: string }[];
+}
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  titleAr: string;
+  issuer: string;
+  issuerAr: string;
+  category: string;
+  categoryAr: string;
+  badgeText: string;
+  year?: string;
+  accent: 'purple' | 'indigo' | 'cyan' | 'emerald';
+}
+
+export interface TechStackItem {
+  name: string;
+  category: 'Core' | 'State & Arch' | 'Data & API' | 'Tools & QA';
+  iconKey: string;
+  color: string;
+}
+
+export interface GuestbookComment {
+  id: string;
+  name: string;
+  message: string;
+  avatar?: string;
+  createdAt: string;
+  pinned?: boolean;
+}
+
+export const PROFILE_INFO = {
+  brand: 'Mohamed.dev',
+  domainBadge: 'mohamed-abdelfattah.dev',
+  fullName: 'Mohamed Abdel Fattah',
+  fullNameAr: 'محمد عبد الفتاح',
+  headlineTop: 'Flutter',
+  headlineTopAr: 'مطور',
+  headlineBottom: 'Developer',
+  headlineBottomAr: 'فلاتر',
+  badge: 'Ready to Innovate',
+  badgeAr: 'جاهز للابتكار',
+  typewriterRoles: [
+    'Cross-Platform Mobile & Web Developer',
+    'Clean Architecture & BLoC/Cubit Specialist',
+    'Offline-First Apps & Hardware Integration',
+  ],
+  typewriterRolesAr: [
+    'مطور تطبيقات موبايل وويب متعددة المنصات',
+    'متخصص في Clean Architecture و BLoC / Cubit',
+    'تطبيقات Offline-First والتكامل مع الطابعات الحرارية',
+  ],
+  heroSummary:
+    'Building responsive cross-platform mobile and web applications with Clean Architecture, BLoC/Cubit, offline-first sync, and production releases on Google Play, the App Store, and the web.',
+  heroSummaryAr:
+    'أبني تطبيقات موبايل وويب متجاوبة وعالية الأداء باستخدام Clean Architecture و BLoC/Cubit والمزامنة دون اتصال، مع إطلاقات فعلية على Google Play و App Store والويب.',
+  heroTechPills: ['Flutter', 'Dart', 'BLoC / Cubit', 'Firebase'],
+  aboutBio:
+    "I'm a Flutter Developer based in Mansoura, Egypt with 2+ years of experience building and maintaining responsive cross-platform mobile and web applications. Experienced in Clean Architecture, BLoC/Cubit state management, RESTful API integration and optimization, Firebase, Google Maps, and CI/CD workflows. Hands-on experience with offline-first applications and hardware integration, including Bluetooth thermal printing, with production releases on Google Play, the App Store, and the web.",
+  aboutBioAr:
+    'أنا مطور Flutter مقيم في المنصورة، مصر، بخبرة تزيد عن عامين في بناء وصيانة تطبيقات الموبايل والويب متعددة المنصات. متمرس في Clean Architecture وإدارة الحالة بـ BLoC/Cubit، وتكامل وتحسين RESTful APIs، و Firebase، وخرائط جوجل، وتدفقات CI/CD، بالإضافة إلى خبرة عملية في التطبيقات التي تعمل بدون إنترنت والتكامل مع طابعات البلوتوث الحرارية مع إطلاقات إنتاجية على Google Play و App Store والويب.',
+  cvPath: '/Mohamed_AbdelFattah_CV.pdf',
+  location: 'Mansoura, Egypt',
+  locationAr: 'المنصورة، مصر',
+  email: 'eng.mohamedabdo139@gmail.com',
+  whatsappDisplay: '+20 10-957-19165',
+  whatsappUrl: 'https://wa.me/201095719165',
+  linkedinUrl: 'https://www.linkedin.com/in/mohamed-abdo-48773922a',
+  githubHandle: 'ENGMohamedAbdo-55',
+  githubUrl: 'https://github.com/ENGMohamedAbdo-55',
+};
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    slug: 'infosas-hr',
+    title: 'Infosas-HR',
+    titleAr: 'Infosas-HR (إدارة الموارد البشرية)',
+    subtitle: 'Employee Attendance & HR Management',
+    subtitleAr: 'إدارة حضور الموظفين والموارد البشرية',
+    category: 'Mobile App',
+    categoryAr: 'تطبيق موبايل',
+    imagesFolder: 'infosas-hr',
+    shortDescription:
+      'Flutter mobile application for employee attendance check-in/out, leave/advance requests, and HR & salary reports.',
+    shortDescriptionAr:
+      'تطبيق Flutter لإدارة حضور وانصراف الموظفين وطلبات الإجازات والأذونات والسلف والتقارير المالية والإدارية.',
+    overview:
+      'Flutter mobile application for employee attendance and HR management. Employees record attendance, submit leave, permission, and salary-advance requests, and review their attendance, leave, overtime, and salary reports. Developed and maintained at Infosas.',
+    overviewAr:
+      'تطبيق Flutter للموبايل لإدارة حضور الموظفين والموارد البشرية. يقوم الموظفون بتسجيل الحضور وتقديم طلبات الإجازات والأذونات وسلف الرواتب ومراجعة تقارير الحضور والإجازات والساعات الإضافية والرواتب. تم تطويره وصيانته في شركة Infosas.',
+    role: 'Flutter Developer · Development team\n\nI worked as a Flutter Developer within the development team responsible for the Infosas HR application. My contribution involved developing and maintaining Flutter application features, implementing responsive user interfaces, integrating REST APIs, and working with application architecture and state management using Cubit. I collaborated with other team members to implement HR-related requirements and improve the application\'s functionality and user experience.',
+    roleAr:
+      'مطور Flutter · فريق التطوير\n\nعملت كمطور Flutter ضمن فريق التطوير المسؤول عن تطبيق Infosas HR. شملت مساهمتي تطوير وصيانة ميزات التطبيق، وبناء واجهات مستخدم متجاوبة، وربط REST APIs، والعمل على معمارية التطبيق وإدارة الحالة باستخدام Cubit، مع التعاون مع أعضاء الفريق لتنفيذ متطلبات الموارد البشرية وتحسين تجربة المستخدم.',
+    problem:
+      'Managing employee attendance and HR operations can become complicated when organizations rely on manual processes or disconnected systems. Tracking employee attendance, organizing leave requests, and accessing employee-related information across different workflows can consume time and make daily HR operations harder to manage.\n\nInfosas HR addresses these challenges by providing a centralized mobile application that helps employees and organizations manage attendance and HR-related operations through a more organized digital workflow.',
+    problemAr:
+      'قد تصبح إدارة حضور الموظفين وعمليات الموارد البشرية معقدة عندما تعتمد المؤسسات على إجراءات يدوية أو أنظمة متفرقة، حيث يستهلك تتبع الحضور وتنظيم طلبات الإجازات والوصول إلى بيانات الموظفين وقتاً طويلاً ويجعل العمليات اليومية أصعب.\n\nيعالج تطبيق Infosas HR هذه التحديات عبر توفير تطبيق موبايل مركزي يساعد الموظفين والمؤسسات على إدارة الحضور وعمليات الموارد البشرية من خلال تدفق عمل رقمي أكثر تنظيماً.',
+    solution:
+      'Built with Flutter and Dart, using Cubit for state management. Applied the Interface Segregation Principle to decouple HR services such as attendance and leave workflows, improving maintainability. The app communicates with the backend through REST API integration.',
+    solutionAr:
+      'تم البناء باستخدام Flutter و Dart مع استخدام Cubit لإدارة الحالة. تم تطبيق مبدأ فصل الواجهات (Interface Segregation Principle) لفصل خدمات الموارد البشرية مثل الحضور والإجازات لتحسين قابلية الصيانة، ويتواصل التطبيق مع الخادم عبر REST API.',
+    architectureNote:
+      'Built with Flutter and Dart, using Cubit for state management. Applied the Interface Segregation Principle to decouple HR services such as attendance and leave workflows, improving maintainability. The app communicates with the backend through REST API integration.',
+    architectureNoteAr:
+      'تم البناء باستخدام Flutter و Dart مع استخدام Cubit لإدارة الحالة. تم تطبيق مبدأ فصل الواجهات (Interface Segregation Principle) لفصل خدمات الموارد البشرية مثل الحضور والإجازات لتحسين قابلية الصيانة، ويتواصل التطبيق مع الخادم عبر REST API.',
+    keyFeatures: [
+      'Attendance check-in from the home screen with a monthly summary of attendance days, late hours, and absences',
+      'Leave, permission, salary-advance, and attendance requests',
+      'Reports for permissions, financial requests, leave, overtime, and salary',
+      'Attendance log, personal information, and password change',
+      'Arabic and English language switching (RTL/LTR)',
+    ],
+    keyFeaturesAr: [
+      'تسجيل الحضور من الشاشة الرئيسية مع ملخص شهري لأيام الحضور وساعات التأخير والغياب',
+      'طلبات الإجازات والأذونات وسلف الرواتب والحضور',
+      'تقارير الأذونات والطلبات المالية والإجازات والساعات الإضافية والرواتب',
+      'سجل الحضور والمعلومات الشخصية وتغيير كلمة المرور',
+      'التبديل بين اللغتين العربية والإنجليزية (RTL/LTR)',
+    ],
+    technologies: ['Flutter', 'Dart', 'Cubit', 'REST API', 'SOLID (ISP)', 'Localization'],
+    links: {
+      googlePlay: 'https://play.google.com/store/apps/details?id=eg.infosas.hr',
+      appStore: 'https://apps.apple.com/us/app/infosas-hr/id6740744988',
+    },
+    isMobileApp: true,
+  },
+  {
+    slug: 'infosas-sales',
+    title: 'Infosas-Sales',
+    titleAr: 'Infosas-Sales (المبيعات الميدانية)',
+    subtitle: 'Offline-First B2B Sales, Inventory & Accounting Management',
+    subtitleAr: 'إدارة المبيعات الميدانية والمخزون والحسابات بدون إنترنت',
+    category: 'Offline-First Mobile',
+    categoryAr: 'موبايل بدون إنترنت',
+    imagesFolder: 'infosas-sales',
+    shortDescription:
+      'Offline-first B2B sales & accounting app with Hive local stock validation, invoice sync queues, and Bluetooth thermal printing.',
+    shortDescriptionAr:
+      'تطبيق مبيعات B2B ومحاسبة يعمل بدون إنترنت مع التحقق المحلي من المخزون بـ Hive وطباعة الفواتير عبر طابعات البلوتوث الحرارية.',
+    overview:
+      'Infosas Sales is a Flutter mobile application developed at Infosas for sales representatives, supporting sales operations, inventory management, and accounting workflows. Representatives follow their daily client visits, record the visit outcome, build orders from available stock, issue sales invoices and returns, record receipt vouchers, and print invoices as PDF or on a Bluetooth thermal printer. The app is offline-first, so these sales workflows continue when internet connectivity is unavailable.',
+    overviewAr:
+      'Infosas Sales هو تطبيق Flutter للموبايل تم تطويره في شركة Infosas لمندوبي المبيعات، لدعم عمليات البيع وإدارة المخزون وتدفقات المحاسبة. يتابع المندوبون زياراتهم اليومية للعملاء، ويسجلون نتيجة الزيارة، وينشئون الطلبات من المخزون المتاح، ويصدرون فواتير المبيعات والمرتجعات، ويسجلون سندات القبض، ويطبعون الفواتير بصيغة PDF أو عبر طابعة حرارية بالبلوتوث، مع دعم كامل للعمل بدون إنترنت (Offline-First).',
+    role: 'Flutter Developer\n\nFlutter application development and implementation of the mobile app, including its offline-first sales workflows, local Hive storage, and REST API communication from the Flutter app using Dio.',
+    roleAr:
+      'مطور Flutter\n\nتطوير وتنفيذ تطبيق الموبايل باستخدام Flutter، بما في ذلك تدفقات المبيعات بدون إنترنت، والتخزين المحلي عبر Hive، والتواصل مع REST APIs باستخدام Dio.',
+    problem:
+      'Businesses need an efficient way to manage sales operations, inventory, and customer transactions. However, sales representatives may work in locations with unstable or unavailable internet connectivity, making it difficult to access product information, validate stock availability, and complete daily sales operations reliably.\n\nInfosas Sales addresses this challenge through an integrated sales and inventory management application designed to support offline-first workflows and help sales representatives manage their daily operations.',
+    problemAr:
+      'تحتاج الشركات إلى طريقة فعالة لإدارة عمليات المبيعات والمخزون ومعاملات العملاء، إلا أن مندوبي المبيعات قد يعملون في مواقع ذات اتصال إنترنت غير مستقر أو منقطع، مما يصعّب الوصول إلى بيانات المنتجات والتحقق من توفر المخزون وإتمام عمليات البيع اليومية بموثوقية.\n\nيعالج تطبيق Infosas Sales هذا التحدي من خلال تطبيق متكامل لإدارة المبيعات والمخزون مصمم لدعم العمل بدون إنترنت ومساعدة المندوبين على إدارة عملياتهم اليومية.',
+    solution:
+      'Offline-first architecture: products, stock quantities, and invoices are stored locally in Hive, so stock validation and invoice creation do not depend on a connection. Invoices created offline stay in the Unsynced list until they are sent to the server, then appear under Synced. Server communication uses REST APIs through Dio where applicable, and state is managed with BLoC/Cubit where applicable. Invoices are rendered as PDF documents for saving or sharing, and sent directly to Bluetooth thermal printers from the device.',
+    solutionAr:
+      'معمارية Offline-First: يتم تخزين المنتجات وكميات المخزون والفواتير محلياً في Hive، بحيث لا يعتمد التحقق من المخزون وإنشاء الفواتير على توفر الاتصال. تبقى الفواتير المنشأة بدون إنترنت في قائمة Unsynced حتى يتم إرسالها إلى الخادم لتنتقل إلى قائمة Synced. يتم التواصل مع الخادم عبر REST APIs باستخدام Dio وإدارة الحالة عبر BLoC/Cubit، كما يتم توليد الفواتير كملفات PDF للحفظ والمشاركة وإرسالها مباشرة إلى طابعات البلوتوث الحرارية.',
+    architectureNote:
+      'Offline-first architecture: products, stock quantities, and invoices are stored locally in Hive, so stock validation and invoice creation do not depend on a connection. Invoices created offline stay in the Unsynced list until they are sent to the server, then appear under Synced. Server communication uses REST APIs through Dio where applicable, and state is managed with BLoC/Cubit where applicable. Invoices are rendered as PDF documents for saving or sharing, and sent directly to Bluetooth thermal printers from the device.',
+    architectureNoteAr:
+      'معمارية Offline-First: يتم تخزين المنتجات وكميات المخزون والفواتير محلياً في Hive، بحيث لا يعتمد التحقق من المخزون وإنشاء الفواتير على توفر الاتصال. تبقى الفواتير المنشأة بدون إنترنت في قائمة Unsynced حتى يتم إرسالها إلى الخادم لتنتقل إلى قائمة Synced. يتم التواصل مع الخادم عبر REST APIs باستخدام Dio وإدارة الحالة عبر BLoC/Cubit، كما يتم توليد الفواتير كملفات PDF للحفظ والمشاركة وإرسالها مباشرة إلى طابعات البلوتوث الحرارية.',
+    keyFeatures: [
+      'Sales transactions: daily client visits, visit confirmation with outcomes (sales invoice, sales return, collection, or no-sale reason), cart, discounts, and cash, card, or deferred payment',
+      'Product and stock management: product lists with available quantities per warehouse, with local stock validation that blocks out-of-stock items from the cart',
+      'Offline operations: invoices are kept locally and separated into Synced and Unsynced tabs',
+      'Sales invoices with tax and net totals, sales returns by item quantity, and receipt vouchers',
+      'PDF invoice generation and direct Bluetooth thermal printing',
+      'Reports such as daily sales, collections, item balance, and client statements',
+    ],
+    keyFeaturesAr: [
+      'معاملات المبيعات: الزيارات اليومية للعملاء، وتأكيد الزيارة بالنتيجة (فاتورة مبيعات، مرتجع مبيعات، تحصيل، أو سبب عدم البيع)، والسلة، والخصومات، والدفع النقدي أو بالبطاقة أو الآجل',
+      'إدارة المنتجات والمخزون: قوائم المنتجات بالكميات المتاحة لكل مستودع مع التحقق المحلي الذي يمنع إضافة الأصناف غير المتوفرة إلى السلة',
+      'العمليات بدون إنترنت: حفظ الفواتير محلياً وفصلها إلى تبويبي Synced و Unsynced',
+      'فواتير المبيعات بالضرائب وصافي الإجمالي، ومرتجعات المبيعات بكمية الصنف، وسندات القبض',
+      'إنشاء فواتير PDF والطباعة الحرارية المباشرة عبر البلوتوث',
+      'تقارير المبيعات اليومية، والتحصيلات، وأرصدة الأصناف، وكشوف حسابات العملاء',
+    ],
+    technologies: [
+      'Flutter',
+      'Dart',
+      'BLoC / Cubit',
+      'Hive',
+      'Dio',
+      'REST API',
+      'PDF',
+      'Bluetooth Thermal Printing',
+    ],
+    links: {
+      googlePlay: 'https://play.google.com/store/apps/details?id=eg.infosas.sales',
+      appStore: 'https://apps.apple.com/us/app/infosas-sales/id6741763105',
+    },
+    isMobileApp: true,
+  },
+  {
+    slug: 'asallah-tech',
+    title: 'Asallah Tech',
+    titleAr: 'أصالة تك (Asallah Tech)',
+    subtitle: 'Corporate Flutter Web Platform & Business Services',
+    subtitleAr: 'منصة ويب مؤسسية بـ Flutter Web وحلول الأعمال',
+    category: 'Flutter Web',
+    categoryAr: 'تطبيق ويب (Flutter Web)',
+    imagesFolder: 'asallah-tech',
+    shortDescription:
+      'Responsive bilingual corporate website built with Flutter Web, GoRouter, Google Tag Manager, and automated Google Sheets lead capture.',
+    shortDescriptionAr:
+      'موقع تعريفي متجاوب ثنائي اللغة مبني بـ Flutter Web مع GoRouter وتتبع Google Tag Manager وإرسال الطلبات تلقائياً إلى Google Sheets.',
+    overview:
+      'Asala Tech is a bilingual corporate website built with Flutter Web to present the company’s business services, with a responsive experience for Arabic and English visitors.',
+    overviewAr:
+      'أصالة تك (Asala Tech) هو موقع مؤسسي ثنائي اللغة مبني باستخدام Flutter Web لعرض خدمات الأعمال الخاصة بالشركة، مع تجربة متجاوبة للزوار باللغتين العربية والإنجليزية.',
+    problem:
+      'Businesses offering enterprise software services such as ERP, CRM, and custom web and mobile development need a fast, credible, and bilingual web presence that adapts cleanly across desktop and mobile devices while enabling visitors to book demos, reach sales quickly, and track marketing conversions.\n\nAsala Tech addresses these needs with a unified Flutter Web platform supporting full Arabic/English (RTL/LTR) localization, automated lead capture, and integrated analytics.',
+    problemAr:
+      'تحتاج الشركات التي تقدم حلول برمجيات الأعمال مثل ERP و CRM وتطوير الويب والتطبيقات إلى واجهة ويب سريعة وموثوقة وثنائية اللغة تتكيف بسلاسة مع مختلف أحجام الشاشات، وتتيح للزوار حجز العروض التجريبية والتواصل السريع مع فريق المبيعات مع تتبع التحويلات التسويقية.\n\nيعالج موقع أصالة تك هذه الاحتياجات عبر منصة Flutter Web موحدة تدعم العربية والإنجليزية (RTL/LTR) بالكامل وتسجيل العملاء المحتملين تلقائياً وتكامل التحليلات.',
+    solution:
+      'Built with Flutter Web and Dart. Pages are routed with GoRouter, and Easy Localization provides Arabic and English with RTL/LTR layouts. The UI is responsive across screen sizes. Google Tag Manager handles event tracking, and form submissions are sent to Google Sheets where applicable.',
+    solutionAr:
+      'تم البناء باستخدام Flutter Web و Dart، مع إدارة المسارات عبر GoRouter وتوفير اللغتين العربية والإنجليزية وتخطيطات RTL/LTR عبر Easy Localization. الواجهة متجاوبة عبر جميع أحجام الشاشات، كما يتولى Google Tag Manager تتبع الأحداث وتُرسل بيانات النماذج مباشرة إلى Google Sheets.',
+    architectureNote:
+      'Built with Flutter Web and Dart. Pages are routed with GoRouter, and Easy Localization provides Arabic and English with RTL/LTR layouts. The UI is responsive across screen sizes. Google Tag Manager handles event tracking, and form submissions are sent to Google Sheets where applicable.',
+    architectureNoteAr:
+      'تم البناء باستخدام Flutter Web و Dart، مع إدارة المسارات عبر GoRouter وتوفير اللغتين العربية والإنجليزية وتخطيطات RTL/LTR عبر Easy Localization. الواجهة متجاوبة عبر جميع أحجام الشاشات، كما يتولى Google Tag Manager تتبع الأحداث وتُرسل بيانات النماذج مباشرة إلى Google Sheets.',
+    keyFeatures: [
+      'Corporate homepage and company services sections (ERP, CRM, web and app development)',
+      'Responsive sections across desktop, tablet, and mobile screens',
+      'App download links to App Store and Google Play',
+      'Demo booking form with Google Sheets integration and WhatsApp contact for lead generation',
+      'FAQ section and Arabic/English language switching (RTL/LTR)',
+    ],
+    keyFeaturesAr: [
+      'صفحة رئيسية مؤسسية وأقسام خدمات الشركة (ERP و CRM وتطوير الويب والتطبيقات)',
+      'أقسام متجاوبة عبر شاشات الكمبيوتر والتابلت والموبايل',
+      'روابط تحميل التطبيقات على App Store و Google Play',
+      'نموذج حجز العرض التجريبي المرتبط بـ Google Sheets والتواصل عبر واتساب لجذب العملاء',
+      'قسم الأسئلة الشائعة والتبديل بين اللغتين العربية والإنجليزية (RTL/LTR)',
+    ],
+    technologies: [
+      'Flutter Web',
+      'Dart',
+      'GoRouter',
+      'Easy Localization',
+      'Google Tag Manager',
+      'Google Sheets',
+    ],
+    links: {
+      website: 'https://asalhtech.com/',
+    },
+    isMobileApp: false,
+  },
+  {
+    slug: 'engineering-consulting',
+    title: 'Engineering Consulting',
+    titleAr: 'Engineering Consulting',
+    subtitle: 'Engineering Consultations & Property Finishing Platform',
+    subtitleAr: 'منصة الاستشارات الهندسية وتشطيبات العقارات',
+    category: 'Multi-Role Mobile',
+    categoryAr: 'منصة متعددة الأدوار',
+    imagesFolder: 'emagin-app',
+    shortDescription:
+      'Platform for engineering consultations and property finishing services, with separate experiences for clients, engineers, and administrators.',
+    shortDescriptionAr:
+      'منصة للاستشارات الهندسية وخدمات تشطيب العقارات تضم تجارب منفصلة للعملاء والمهندسين والإدارة عبر REST API.',
+    overview:
+      'Engineering Consulting is a platform for engineering consultations and property finishing services, with separate application experiences for clients, engineers, and administrators, connected through REST API integration.',
+    overviewAr:
+      'Engineering Consulting هي منصة للاستشارات الهندسية وخدمات تشطيب العقارات، توفر تجارب تطبيق منفصلة للعملاء والمهندسين والإدارة متصلة عبر تكامل REST API.',
+    problem:
+      'Managing property finishing projects and engineering consultation requests can be challenging when clients, engineers, and administrators rely on disconnected communication channels. This creates difficulties in coordinating requests, tracking progress, and managing communication between the different parties.\n\nEngineering Consulting aims to address these challenges through a centralized platform that provides dedicated interfaces for clients, engineers, and administrators, helping organize their interactions and streamline the overall workflow.',
+    problemAr:
+      'قد تكون إدارة مشاريع تشطيب العقارات وطلبات الاستشارات الهندسية صعبة عندما يعتمد العملاء والمهندسون والإدارة على قنوات تواصل متفرقة، مما يخلق صعوبات في تنسيق الطلبات وتتبع التقدم وإدارة التواصل بين الأطراف المختلفة.\n\nتهدف منصة Engineering Consulting إلى معالجة هذه التحديات عبر منصة مركزية توفر واجهات مخصصة للعملاء والمهندسين والإدارة لتنظيم التفاعلات وتبسيط سير العمل بالكامل.',
+    solution:
+      'Built with Flutter and Dart using Clean Architecture and the Repository Pattern in a modular structure, with role-based experiences for clients, engineers, and admins. The app communicates with the backend through REST API integration.',
+    solutionAr:
+      'تم البناء باستخدام Flutter و Dart اعتماداً على Clean Architecture ونمط Repository Pattern في بنية معيارية (Modular)، مع تجارب مبنية على الأدوار للعملاء والمهندسين والإدارة، ويتواصل التطبيق مع الخادم عبر REST API.',
+    architectureNote:
+      'Built with Flutter and Dart using Clean Architecture and the Repository Pattern in a modular structure, with role-based experiences for clients, engineers, and admins. The app communicates with the backend through REST API integration.',
+    architectureNoteAr:
+      'تم البناء باستخدام Flutter و Dart اعتماداً على Clean Architecture ونمط Repository Pattern في بنية معيارية (Modular)، مع تجارب مبنية على الأدوار للعملاء والمهندسين والإدارة، ويتواصل التطبيق مع الخادم عبر REST API.',
+    keyFeatures: [
+      'Client: browse offers and pick a location on a map.',
+      'Engineer: view statistics and earnings, accept, postpone, or reject requests, review request details, and submit inspection reports.',
+      'Admin: request statistics, manage engineers, clients, requests, areas, and supervisors, and assign an engineer to a request.',
+      'Shared: sign-in and account creation as a user or service provider.',
+    ],
+    keyFeaturesAr: [
+      'العميل (Client): تصفح العروض وتحديد الموقع على الخريطة.',
+      'المهندس (Engineer): عرض الإحصائيات والأرباح، قبول أو تأجيل أو رفض الطلبات، مراجعة تفاصيل الطلب، وتقديم تقارير المعاينة.',
+      'الإدارة (Admin): إحصائيات الطلبات، إدارة المهندسين والعملاء والطلبات والمناطق والمشرفين، وتعيين مهندس للطلب.',
+      'مشترك (Shared): تسجيل الدخول وإنشاء حساب كمستخدم أو كمقدم خدمة.',
+    ],
+    technologies: [
+      'Flutter',
+      'Dart',
+      'Clean Architecture',
+      'Repository Pattern',
+      'REST API',
+      'Google Maps',
+    ],
+    links: {},
+    isMobileApp: true,
+  },
+  {
+    slug: 'green-cycle',
+    title: 'Green Cycle App',
+    titleAr: 'تطبيق Green Cycle (إعادة التدوير)',
+    subtitle: 'Eco-Friendly Recycling Marketplace (Graduation Project — Grade: Excellent)',
+    subtitleAr: 'سوق إعادة التدوير الصديق للبيئة (مشروع التخرج — تقدير امتياز)',
+    category: 'Mobile App · Graduation',
+    categoryAr: 'مشروع تخرج · امتياز',
+    customPreview: 'emerald-recycle',
+    shortDescription:
+      'Eco-friendly recycling marketplace connecting buyers and sellers with Google Maps discovery and Firebase real-time chat.',
+    shortDescriptionAr:
+      'منصة لإعادة التدوير تربط البائعين والمشترين مع تحديد نقاط التجميع على خرائط جوجل ومحادثات فورية عبر Firebase.',
+    overview:
+      'Recycling platform connecting eco-conscious buyers and sellers to trade recyclable materials with real-time communication and location-based discovery.',
+    overviewAr:
+      'منصة لإعادة التدوير تربط المشترين والبائعين المهتمين بالبيئة لتداول المواد القابلة لإعادة التدوير مع تواصل فوري واكتشاف حسب الموقع الجغرافي.',
+    role: 'Graduation Project Team — Achieved Grade: Excellent (M.E.T Computer Science, 2024).',
+    roleAr: 'فريق مشروع التخرج — حاصل على تقدير امتياز (علوم الحاسب M.E.T، 2024).',
+    keyFeatures: [
+      'Google Maps integration for locating nearby recycling exchange points and users',
+      'Real-time chat between buyers and sellers',
+      'Eco-friendly listing and trading workflow',
+    ],
+    keyFeaturesAr: [
+      'تكامل خرائط جوجل لتحديد نقاط تبادل المواد القابلة للتدوير والمستخدمين القريبين',
+      'محادثات فورية (Real-time Chat) بين المشترين والبائعين',
+      'تدفق سهل لإضافة العروض وتداول المواد القابلة لإعادة التدوير',
+    ],
+    technologies: ['Flutter', 'Dart', 'Google Maps', 'Firebase', 'Real-Time Chat'],
+    links: {
+      github: 'https://github.com/ENGMohamedAbdo-55/Green-Cycle-App',
+    },
+    isMobileApp: true,
+  },
+  {
+    slug: 'rawanella-web',
+    title: 'Rawanella Web',
+    titleAr: 'منصة Rawanella Web (الكويت)',
+    subtitle: 'University Student Services & Book Marketplace (Kuwait)',
+    subtitleAr: 'خدمات طلاب الجامعات ومتجر الكتب (الكويت)',
+    category: 'Flutter Web',
+    categoryAr: 'منصة ويب جامعية',
+    customPreview: 'indigo-dashboard',
+    shortDescription:
+      'Flutter Web platform built for universities in Kuwait offering digital student portals, book marketplace, and admin dashboards.',
+    shortDescriptionAr:
+      'منصة Flutter Web لجامعات في الكويت توفر بوابات خدمات الطلاب ومتجراً للكتب ولوحات تحكم إدارية.',
+    overview:
+      'Flutter Web platform built for universities in Kuwait, providing digital student services, book sales, and administrative dashboards.',
+    overviewAr:
+      'منصة Flutter Web مصممة للجامعات في دولة الكويت، تقدم خدمات طلابية رقمية وبيع الكتب الدراسية ولوحات تحكم إدارية متكاملة.',
+    keyFeatures: [
+      'Student service portals tailored for university workflows',
+      'Online book catalog and purchasing flow',
+      'Administrative dashboards for managing content, orders, and students',
+    ],
+    keyFeaturesAr: [
+      'بوابات خدمات طلابية مصممة لاحتياجات الجامعات',
+      'كتالوج كتب إلكتروني وتدفق شراء سلس',
+      'لوحات تحكم إدارية لإدارة المحتوى والطلبات والطلاب',
+    ],
+    technologies: ['Flutter Web', 'Dart', 'Responsive UI', 'Admin Dashboard'],
+    links: {},
+    isMobileApp: false,
+  },
+];
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: 'infosas',
+    role: 'Flutter Developer',
+    roleAr: 'مطور Flutter',
+    company: 'Infosas',
+    companyAr: 'Infosas',
+    location: 'Mansoura, Egypt',
+    locationAr: 'المنصورة، مصر',
+    period: 'April 2024 – Present',
+    periodAr: 'أبريل 2024 – حتى الآن',
+    highlights: [
+      {
+        text: 'Developed and maintained Infosas-HR, implementing Cubit and the Interface Segregation Principle to decouple HR services and support employee leave and attendance workflows.',
+        textAr:
+          'تطوير وصيانة تطبيق Infosas-HR باستخدام Cubit ومبدأ فصل الواجهات (ISP) لفصل خدمات الموارد البشرية ودعم إجازات وحضور الموظفين.',
+      },
+      {
+        text: 'Engineered Infosas-Sales, an offline-first B2B sales and accounting application using Hive for local stock validation, with voucher management and Bluetooth thermal printing for PDF invoices.',
+        textAr:
+          'هندسة تطبيق Infosas-Sales للمبيعات الميدانية والمحاسبة دون اتصال باستخدام Hive للتحقق المحلي من المخزون وإدارة السندات والطباعة الحرارية لفواتير PDF.',
+      },
+      {
+        text: 'Built a responsive corporate Flutter Web platform, Asallah Tech, integrating Google Tag Manager (GTM) for event tracking and automated Google Sheets form submissions.',
+        textAr:
+          'بناء منصة ويب مؤسسية متجاوبة (Asallah Tech) بـ Flutter Web مع دمج Google Tag Manager لتتبع الأحداث وإرسال النماذج تلقائياً إلى Google Sheets.',
+      },
+      {
+        text: 'Improved data-loading performance by 30% through optimized Hive caching strategies and integrated 50+ RESTful APIs using Dio.',
+        textAr:
+          'تحسين أداء تحميل البيانات بنسبة 30% عبر استراتيجيات تخزين مؤقت محسنة بـ Hive ودمج أكثر من 50 واجهة RESTful API باستخدام Dio.',
+        metric: '30% faster · 50+ APIs',
+      },
+      {
+        text: 'Implemented Firebase Authentication, local data storage, and cross-platform releases to Google Play, the App Store, and the web through CI/CD pipelines using Git.',
+        textAr:
+          'تنفيذ مصادقة Firebase والتخزين المحلي وإطلاق الإصدارات عبر المنصات إلى Google Play وApp Store والويب عبر مسارات CI/CD باستخدام Git.',
+      },
+    ],
+  },
+  {
+    id: 'na3ml',
+    role: 'Hackathon Team Lead (Project-Based)',
+    roleAr: 'قائد فريق الهاكاثون (قائم على المشاريع)',
+    company: 'Na3ml Hackathon',
+    companyAr: 'هاكاثون نعمل (Na3ml)',
+    location: 'Mansoura, Egypt',
+    locationAr: 'المنصورة، مصر',
+    period: 'Jan 2024 – Nov 2024',
+    periodAr: 'يناير 2024 – نوفمبر 2024',
+    highlights: [
+      {
+        text: 'Led a 5-member Flutter team to deliver a functional Home Services App MVP with 20+ screens within a one-month sprint.',
+        textAr:
+          'قيادة فريق Flutter مكون من 5 مطورين لتسليم نموذج أولي متكامل لتطبيق خدمات منزلية بأكثر من 20 شاشة خلال سبرينت مدته شهر واحد.',
+        metric: '5 devs · 20+ screens',
+      },
+      {
+        text: 'Designed the app architecture and modular, reusable UI components; managed state using BLoC and conducted code reviews.',
+        textAr:
+          'تصميم معمارية التطبيق ومكونات واجهة مستخدم معيارية قابلة لإعادة الاستخدام، وإدارة الحالة بـ BLoC وإجراء مراجعات الكود.',
+      },
+    ],
+  },
+  {
+    id: 'roqay',
+    role: 'Flutter Developer Trainee',
+    roleAr: 'متدرب تطوير Flutter',
+    company: 'Roqay',
+    companyAr: 'شركة رقي (Roqay)',
+    location: 'Mansoura, Egypt',
+    locationAr: 'المنصورة، مصر',
+    period: 'July 2023 – October 2023',
+    periodAr: 'يوليو 2023 – أكتوبر 2023',
+    highlights: [
+      {
+        text: 'Developed multiple Flutter applications, including an E-commerce app with a dedicated admin panel, focusing on responsive UI and state management.',
+        textAr:
+          'تطوير عدة تطبيقات Flutter من بينها تطبيق تجارة إلكترونية مع لوحة تحكم مخصصة بالتركيز على الواجهات المتجاوبة وإدارة الحالة.',
+      },
+      {
+        text: 'Implemented user authentication, local storage, and dynamic deep links; performed unit testing and debugging.',
+        textAr:
+          'تنفيذ مصادقة المستخدمين والتخزين المحلي والروابط العميقة الديناميكية مع إجراء اختبارات الوحدة وتصحيح الأخطاء.',
+      },
+    ],
+  },
+];
+
+export const EDUCATION = {
+  degree: 'Bachelor of Computer Science',
+  degreeAr: 'بكالوريوس علوم الحاسب',
+  institution: 'Misr Higher Institute of Commerce and Computers (M.E.T)',
+  institutionAr: 'معهد مصر العالي للتجارة والحاسبات (M.E.T)',
+  period: '2020 – 2024',
+  grade: 'Graduation Project Grade: Excellent',
+  gradeAr: 'تقدير مشروع التخرج: امتياز',
+  languages: [
+    { name: 'Arabic', nameAr: 'العربية', level: 'Native', levelAr: 'اللغة الأم' },
+    { name: 'English', nameAr: 'الإنجليزية', level: 'Fluent', levelAr: 'طلاقة' },
+  ],
+};
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'clean-arch',
+    title: 'Deep Dive into Clean Architecture',
+    titleAr: 'التعمق في Clean Architecture',
+    issuer: 'Udemy',
+    issuerAr: 'يوديمي (Udemy)',
+    category: 'Architecture',
+    categoryAr: 'معمارية البرمجيات',
+    badgeText: 'UDEMY',
+    accent: 'purple',
+  },
+  {
+    id: 'bloc-mvvm',
+    title: 'Flutter Advanced: BLoC & MVVM Pattern',
+    titleAr: 'فلاتر المتقدم: BLoC ونمط MVVM',
+    issuer: 'Udemy',
+    issuerAr: 'يوديمي (Udemy)',
+    category: 'State Management',
+    categoryAr: 'إدارة الحالة',
+    badgeText: 'UDEMY',
+    accent: 'indigo',
+  },
+  {
+    id: 'responsive-ui',
+    title: 'Mastering Responsive & Adaptive UI',
+    titleAr: 'إتقان الواجهات المتجاوبة والمتكيفة',
+    issuer: 'Udemy',
+    issuerAr: 'يوديمي (Udemy)',
+    category: 'UI / UX',
+    categoryAr: 'واجهات المستخدم',
+    badgeText: 'UDEMY',
+    accent: 'cyan',
+  },
+  {
+    id: 'payment-integration',
+    title: 'Flutter Payment Integration (Stripe, PayPal)',
+    titleAr: 'تكامل الدفع الإلكتروني في Flutter (Stripe و PayPal)',
+    issuer: 'Udemy',
+    issuerAr: 'يوديمي (Udemy)',
+    category: 'Payments',
+    categoryAr: 'بوابات الدفع',
+    badgeText: 'UDEMY',
+    accent: 'purple',
+  },
+  {
+    id: 'google-maps',
+    title: 'Google Maps Integration in Flutter',
+    titleAr: 'تكامل خرائط جوجل في Flutter',
+    issuer: 'Udemy',
+    issuerAr: 'يوديمي (Udemy)',
+    category: 'Location & Maps',
+    categoryAr: 'الخرائط والموقع',
+    badgeText: 'UDEMY',
+    accent: 'indigo',
+  },
+  {
+    id: 'bsc-cs',
+    title: 'Bachelor of Computer Science (Graduation Project: Excellent)',
+    titleAr: 'بكالوريوس علوم الحاسب (مشروع التخرج: امتياز)',
+    issuer: 'M.E.T (2020–2024)',
+    issuerAr: 'معهد مصر العالي M.E.T (2020–2024)',
+    category: 'Academic Degree',
+    categoryAr: 'درجة جامعية',
+    badgeText: 'B.SC.',
+    year: '2020–2024',
+    accent: 'emerald',
+  },
+];
+
+export const TECH_STACK: TechStackItem[] = [
+  { name: 'Flutter', category: 'Core', iconKey: 'flutter', color: '#38BDF8' },
+  { name: 'Dart', category: 'Core', iconKey: 'dart', color: '#22D3EE' },
+  { name: 'Java (Basic)', category: 'Core', iconKey: 'java', color: '#FB923C' },
+  { name: 'BLoC', category: 'State & Arch', iconKey: 'bloc', color: '#818CF8' },
+  { name: 'Cubit', category: 'State & Arch', iconKey: 'cubit', color: '#A855F7' },
+  { name: 'RESTful APIs', category: 'Data & API', iconKey: 'api', color: '#34D399' },
+  { name: 'Dio', category: 'Data & API', iconKey: 'dio', color: '#60A5FA' },
+  { name: 'Firebase Auth', category: 'Data & API', iconKey: 'firebase', color: '#FBBF24' },
+  { name: 'Firebase FCM', category: 'Data & API', iconKey: 'fcm', color: '#F59E0B' },
+  { name: 'Google Maps', category: 'Data & API', iconKey: 'googlemaps', color: '#4ADE80' },
+  { name: 'Hive', category: 'Data & API', iconKey: 'hive', color: '#FACC15' },
+  { name: 'Shared Preferences', category: 'Data & API', iconKey: 'storage', color: '#C084FC' },
+  { name: 'Secure Storage', category: 'Data & API', iconKey: 'lock', color: '#F472B6' },
+  { name: 'Clean Architecture', category: 'State & Arch', iconKey: 'clean', color: '#A855F7' },
+  { name: 'MVVM', category: 'State & Arch', iconKey: 'mvvm', color: '#818CF8' },
+  { name: 'Repository Pattern', category: 'State & Arch', iconKey: 'repo', color: '#38BDF8' },
+  { name: 'SOLID Principles', category: 'State & Arch', iconKey: 'solid', color: '#E879F9' },
+  { name: 'Git', category: 'Tools & QA', iconKey: 'git', color: '#F97316' },
+  { name: 'GitHub', category: 'Tools & QA', iconKey: 'github', color: '#E2E8F0' },
+  { name: 'CI/CD', category: 'Tools & QA', iconKey: 'cicd', color: '#38BDF8' },
+  { name: 'Postman', category: 'Tools & QA', iconKey: 'postman', color: '#FB923C' },
+  { name: 'VS Code', category: 'Tools & QA', iconKey: 'vscode', color: '#3B82F6' },
+  { name: 'Android Studio', category: 'Tools & QA', iconKey: 'androidstudio', color: '#34D399' },
+  { name: 'Responsive UI', category: 'Core', iconKey: 'responsive', color: '#A78BFA' },
+  { name: 'RTL / Localization', category: 'Core', iconKey: 'rtl', color: '#2DD4BF' },
+  { name: 'Unit & Widget Testing', category: 'Tools & QA', iconKey: 'testing', color: '#4ADE80' },
+  { name: 'Google Tag Manager', category: 'Tools & QA', iconKey: 'gtm', color: '#60A5FA' },
+];
+
+export const INITIAL_GUESTBOOK_COMMENTS: GuestbookComment[] = [
+  {
+    id: 'pinned-mohamed',
+    name: 'Mohamed Abdel Fattah',
+    message:
+      'Welcome to my portfolio! Feel free to explore my Flutter mobile & web projects, check out the app screens, or drop a message here.',
+    createdAt: 'Pinned · Author',
+    pinned: true,
+  },
+];
