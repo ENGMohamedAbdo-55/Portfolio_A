@@ -29,6 +29,11 @@ import {
   Smartphone,
   Workflow,
   Zap,
+  BarChart3,
+  Fingerprint,
+  FileText,
+  Compass,
+  PackageCheck,
 } from 'lucide-react';
 
 interface TechIconProps {
@@ -112,6 +117,16 @@ export const TechIcon: React.FC<TechIconProps> = ({ iconKey, color, className = 
       return <Globe2 {...lucideProps} />;
     case 'testing':
       return <FlaskConical {...lucideProps} />;
+    case 'chart':
+      return <BarChart3 {...lucideProps} />;
+    case 'biometric':
+      return <Fingerprint {...lucideProps} />;
+    case 'pdf':
+      return <FileText {...lucideProps} />;
+    case 'router':
+      return <Compass {...lucideProps} />;
+    case 'di':
+      return <PackageCheck {...lucideProps} />;
     default:
       return <FileCode2 {...lucideProps} />;
   }

@@ -11,6 +11,7 @@ import {
   Smartphone,
   GraduationCap,
   CheckCircle2,
+  Sparkles,
 } from 'lucide-react';
 import { PROJECTS, CERTIFICATES, TECH_STACK } from '../data/portfolioData';
 import { TRANSLATIONS, type Lang } from '../i18n/translations';
@@ -149,6 +150,12 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                         </div>
                       )}
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030014]/70 via-transparent to-transparent" />
+                      {project.featured && (
+                        <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 rounded-full border border-teal-400/45 bg-[#042f2e]/85 px-3 py-1 text-[11px] font-semibold text-teal-200 shadow-[0_0_20px_rgba(20,184,166,0.35)] backdrop-blur-md">
+                          <Sparkles className="h-3 w-3 text-teal-300" />
+                          {t.featuredBadge}
+                        </span>
+                      )}
                     </Link>
 
                     {/* Body */}
@@ -157,7 +164,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                         <h3 className="text-lg font-bold text-white transition-colors group-hover:text-purple-300">
                           {lang === 'ar' ? project.titleAr : project.title}
                         </h3>
-                        <span className="shrink-0 rounded-full border border-purple-400/25 bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-medium text-purple-200">
+                        <span
+                          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                            project.accentColor === 'teal'
+                              ? 'border-teal-400/30 bg-teal-500/15 text-teal-200'
+                              : 'border-purple-400/25 bg-purple-500/10 text-purple-200'
+                          }`}
+                        >
                           {lang === 'ar' ? project.categoryAr : project.category}
                         </span>
                       </div>
@@ -175,8 +188,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-300 transition hover:text-indigo-200"
                           >
+                            <primaryLink.Icon className="h-3.5 w-3.5" />
                             <span>{primaryLink.label}</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
+                            <ExternalLink className="h-3 w-3" />
                           </a>
                         ) : (
                           <span className="text-xs font-medium text-slate-500">

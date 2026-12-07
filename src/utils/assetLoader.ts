@@ -1,18 +1,29 @@
 import { publicImageFolders, type ScannedAsset } from 'virtual:public-assets';
 
 export type EmaginRole = 'Cover' | 'Shared' | 'Client' | 'Engineer' | 'Admin';
+export type FlosyModule =
+  | 'Cover'
+  | 'Dashboard'
+  | 'Expenses'
+  | 'Gam\'eya'
+  | 'Debts'
+  | 'Installments'
+  | 'Analytics'
+  | 'Settings';
 
 export interface GalleryItem {
   url: string;
   name: string;
   label: string;
   role?: EmaginRole;
+  module?: FlosyModule;
   isCover: boolean;
 }
 
 function formatImageLabel(filename: string): string {
   const withoutExt = filename.replace(/\.[^/.]+$/, '');
   return withoutExt
+    .replace(/^\d+[_-]+/, '')
     .replace(/[_-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
@@ -24,13 +35,23 @@ function detectEmaginRole(asset: ScannedAsset): EmaginRole {
   const lowerName = asset.name.toLowerCase();
 
   if (lowerName.includes('cover')) return 'Cover';
-  if (lowerSub.includes('admin') || lowerName.includes('management') || lowerName.includes('client details') || lowerName.includes('ereas')) {
+  if (
+    lowerSub.includes('admin') ||
+    lowerName.includes('management') ||
+    lowerName.includes('client details') ||
+    lowerName.includes('ereas')
+  ) {
     return 'Admin';
   }
   if (lowerSub.includes('engineer') || lowerName.includes('engineer')) {
     return 'Engineer';
   }
-  if (lowerSub.includes('shared') || lowerName.includes('splash') || lowerName.includes('creatw') || lowerName.includes('create account')) {
+  if (
+    lowerSub.includes('shared') ||
+    lowerName.includes('splash') ||
+    lowerName.includes('creatw') ||
+    lowerName.includes('create account')
+  ) {
     return 'Shared';
   }
   if (
@@ -42,6 +63,19 @@ function detectEmaginRole(asset: ScannedAsset): EmaginRole {
     return 'Client';
   }
   return 'Shared';
+}
+
+function detectFlosyModule(asset: ScannedAsset): FlosyModule {
+  const lowerName = asset.name.toLowerCase();
+  if (lowerName.includes('cover')) return 'Cover';
+  if (lowerName.includes('dashboard') || lowerName.includes('quick_add')) return 'Dashboard';
+  if (lowerName.includes('expense')) return 'Expenses';
+  if (lowerName.includes('gameya')) return "Gam'eya";
+  if (lowerName.includes('debt')) return 'Debts';
+  if (lowerName.includes('installment')) return 'Installments';
+  if (lowerName.includes('analytics')) return 'Analytics';
+  if (lowerName.includes('settings') || lowerName.includes('security')) return 'Settings';
+  return 'Dashboard';
 }
 
 export function getProfileImageUrl(): string {
@@ -61,6 +95,7 @@ export function getProjectGallery(folderName?: string): GalleryItem[] {
   if (!folderName) return [];
   const assets = publicImageFolders[folderName] ?? [];
   const isEmagin = folderName === 'emagin-app';
+  const isFlosy = folderName === 'flosy';
 
   return assets.map((asset) => {
     const isCover = asset.name.toLowerCase().includes('cover');
@@ -71,13 +106,15 @@ export function getProjectGallery(folderName?: string): GalleryItem[] {
       .replace('Menue', 'Menu')
       .replace('Reciept Vouchers', 'Receipt Vouchers')
       .replace('Featuter', 'Features')
-      .replace('Off Line Invoice Empty List', 'Offline Invoices Queue');
+      .replace('Off Line Invoice Empty List', 'Offline Invoices Queue')
+      .replace('Gameya', "Gam'eya");
 
     return {
       url: asset.url,
       name: asset.name,
       label: isCover ? 'Project Overview Cover' : cleanLabel,
       role: isEmagin ? detectEmaginRole(asset) : undefined,
+      module: isFlosy ? detectFlosyModule(asset) : undefined,
       isCover,
     };
   });

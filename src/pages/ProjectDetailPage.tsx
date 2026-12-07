@@ -14,10 +14,12 @@ import {
   Apple,
   ZoomIn,
   X,
+  Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
 import { PROJECTS, TECH_STACK } from '../data/portfolioData';
 import { TRANSLATIONS, type Lang } from '../i18n/translations';
-import { getProjectGallery, type EmaginRole } from '../utils/assetLoader';
+import { getProjectGallery, type EmaginRole, type FlosyModule } from '../utils/assetLoader';
 import { ProjectCustomPreview } from '../components/ProjectCustomPreview';
 import { TechIcon } from '../components/TechIcon';
 
@@ -33,6 +35,17 @@ const EMAGIN_ROLES: ('All' | Exclude<EmaginRole, 'Cover'>)[] = [
   'Admin',
 ];
 
+const FLOSY_MODULES: ('All' | Exclude<FlosyModule, 'Cover'>)[] = [
+  'All',
+  'Dashboard',
+  'Expenses',
+  "Gam'eya",
+  'Debts',
+  'Installments',
+  'Analytics',
+  'Settings',
+];
+
 export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
@@ -45,26 +58,32 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
   );
 
   const [roleFilter, setRoleFilter] = useState<'All' | Exclude<EmaginRole, 'Cover'>>('All');
+  const [moduleFilter, setModuleFilter] = useState<'All' | Exclude<FlosyModule, 'Cover'>>('All');
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const filteredGallery = useMemo(() => {
-    if (!project || project.slug !== 'engineering-consulting' || roleFilter === 'All') {
-      return allGallery;
+    if (!project) return allGallery;
+    if (project.slug === 'engineering-consulting' && roleFilter !== 'All') {
+      return allGallery.filter((item) => item.role === roleFilter);
     }
-    return allGallery.filter((item) => item.role === roleFilter);
-  }, [allGallery, project, roleFilter]);
+    if (project.slug === 'flosy' && moduleFilter !== 'All') {
+      return allGallery.filter((item) => item.module === moduleFilter);
+    }
+    return allGallery;
+  }, [allGallery, project, roleFilter, moduleFilter]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setRoleFilter('All');
+    setModuleFilter('All');
     setActiveIndex(0);
     setLightboxOpen(false);
   }, [slug]);
 
   useEffect(() => {
     setActiveIndex(0);
-  }, [roleFilter]);
+  }, [roleFilter, moduleFilter]);
 
   useEffect(() => {
     if (!lightboxOpen || filteredGallery.length === 0) return;
@@ -103,6 +122,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
 
   const findTechMeta = (techLabel: string) => {
     const normalized = techLabel.toLowerCase();
+    if (normalized.includes('hive')) return { iconKey: 'hive', color: '#FACC15' };
+    if (normalized.includes('fl_chart')) return { iconKey: 'chart', color: '#14B8A6' };
+    if (normalized.includes('biometric')) return { iconKey: 'biometric', color: '#2DD4BF' };
+    if (normalized.includes('pdf')) return { iconKey: 'pdf', color: '#F472B6' };
+    if (normalized.includes('gorouter')) return { iconKey: 'router', color: '#38BDF8' };
+    if (normalized.includes('get_it')) return { iconKey: 'di', color: '#A78BFA' };
+    if (normalized.includes('notification')) return { iconKey: 'fcm', color: '#F59E0B' };
     return TECH_STACK.find(
       (item) =>
         normalized.includes(item.name.toLowerCase()) ||
@@ -154,16 +180,57 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
           className="space-y-7 lg:col-span-6"
         >
           <div>
-            <span className="inline-block rounded-full border border-purple-500/30 bg-purple-500/15 px-3 py-1 text-xs font-semibold text-purple-200">
-              {lang === 'ar' ? project.categoryAr : project.category}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {project.featured && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-200">
+                  <Sparkles className="h-3.5 w-3.5 text-teal-300" />
+                  {TRANSLATIONS[lang].portfolio.featuredBadge}
+                </span>
+              )}
+              <span
+                className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold ${
+                  project.accentColor === 'teal'
+                    ? 'border-teal-500/35 bg-teal-500/10 text-teal-200'
+                    : 'border-purple-500/30 bg-purple-500/15 text-purple-200'
+                }`}
+              >
+                {lang === 'ar' ? project.categoryAr : project.category}
+              </span>
+            </div>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
               {lang === 'ar' ? project.titleAr : project.title}
             </h1>
-            <div className="mt-3 h-1 w-24 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-400 shadow-[0_0_16px_rgba(168,85,247,0.8)]" />
-            <p className="mt-3 text-sm font-medium text-indigo-300 sm:text-base">
+            <div
+              className={`mt-3 h-1 w-24 rounded-full ${
+                project.accentColor === 'teal'
+                  ? 'bg-gradient-to-r from-[#0F766E] via-[#14B8A6] to-indigo-400 shadow-[0_0_16px_rgba(20,184,166,0.75)]'
+                  : 'bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-400 shadow-[0_0_16px_rgba(168,85,247,0.8)]'
+              }`}
+            />
+            <p
+              className={`mt-3 text-sm font-medium sm:text-base ${
+                project.accentColor === 'teal' ? 'text-teal-300' : 'text-indigo-300'
+              }`}
+            >
               {lang === 'ar' ? project.subtitleAr : project.subtitle}
             </p>
+
+            {project.engineeringHighlights && project.engineeringHighlights.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {(lang === 'ar' && project.engineeringHighlightsAr
+                  ? project.engineeringHighlightsAr
+                  : project.engineeringHighlights
+                ).map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-teal-400/25 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-200"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 text-teal-300" />
+                    {badge}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Overview, Role, Problem & Solution */}
@@ -295,10 +362,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
                   href={project.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glass-secondary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+                  className={`${
+                    !project.links.googlePlay && !project.links.website
+                      ? 'btn-primary-glow'
+                      : 'btn-glass-secondary'
+                  } inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white`}
                 >
                   <Github className="h-4 w-4" />
-                  <span>GitHub</span>
+                  <span>{TRANSLATIONS[lang].portfolio.github}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
@@ -350,7 +421,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
               )}
             </div>
 
-            {/* Role Filter Pills */}
+            {/* Role Filter Pills (Engineering Consulting) */}
             {project.slug === 'engineering-consulting' && (
               <div className="mb-4 flex flex-wrap gap-2">
                 {EMAGIN_ROLES.map((role) => (
@@ -365,6 +436,26 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
                     }`}
                   >
                     {role === 'All' ? t.allRoles : role}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Module Filter Pills (Flosy) */}
+            {project.slug === 'flosy' && (
+              <div className="mb-4 flex flex-wrap gap-2">
+                {FLOSY_MODULES.map((mod) => (
+                  <button
+                    key={mod}
+                    type="button"
+                    onClick={() => setModuleFilter(mod)}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                      moduleFilter === mod
+                        ? 'bg-gradient-to-r from-[#0F766E] to-[#14B8A6] text-white shadow-[0_0_16px_rgba(20,184,166,0.45)]'
+                        : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:border-teal-400/40'
+                    }`}
+                  >
+                    {mod === 'All' ? t.allRoles : mod}
                   </button>
                 ))}
               </div>
@@ -418,12 +509,18 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
                   )}
                 </div>
 
-                {/* Caption & Role Badge */}
+                {/* Caption & Role/Module Badge */}
                 <div className="mt-3 flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-200">{activeImage.label}</span>
-                  {activeImage.role && (
-                    <span className="rounded-full border border-purple-400/30 bg-purple-500/15 px-2.5 py-0.5 text-[11px] font-medium text-purple-200">
-                      {activeImage.role}
+                  {(activeImage.role || activeImage.module) && (
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                        activeImage.module
+                          ? 'border-teal-400/35 bg-teal-500/15 text-teal-200'
+                          : 'border-purple-400/30 bg-purple-500/15 text-purple-200'
+                      }`}
+                    >
+                      {activeImage.role ?? activeImage.module}
                     </span>
                   )}
                 </div>
@@ -514,9 +611,15 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
               />
               <div className="mt-3 flex items-center gap-3 text-sm text-slate-200">
                 <span className="font-semibold">{activeImage.label}</span>
-                {activeImage.role && (
-                  <span className="rounded-full border border-purple-400/35 bg-purple-500/20 px-2.5 py-0.5 text-xs text-purple-200">
-                    {activeImage.role}
+                {(activeImage.role || activeImage.module) && (
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 text-xs ${
+                      activeImage.module
+                        ? 'border-teal-400/35 bg-teal-500/20 text-teal-200'
+                        : 'border-purple-400/35 bg-purple-500/20 text-purple-200'
+                    }`}
+                  >
+                    {activeImage.role ?? activeImage.module}
                   </span>
                 )}
                 <span className="text-xs text-slate-400">

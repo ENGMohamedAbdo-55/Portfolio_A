@@ -34,6 +34,10 @@ export interface ProjectItem {
   technologies: string[];
   links: ProjectLinkSet;
   isMobileApp: boolean;
+  featured?: boolean;
+  accentColor?: 'teal' | 'purple';
+  engineeringHighlights?: string[];
+  engineeringHighlightsAr?: string[];
 }
 
 export interface ExperienceItem {
@@ -177,38 +181,38 @@ export const PROJECTS: ProjectItem[] = [
     slug: 'infosas-sales',
     title: 'Infosas-Sales',
     titleAr: 'Infosas-Sales (المبيعات الميدانية)',
-    subtitle: 'Offline-First B2B Sales, Inventory & Accounting Management',
-    subtitleAr: 'إدارة المبيعات الميدانية والمخزون والحسابات بدون إنترنت',
-    category: 'Offline-First Mobile',
-    categoryAr: 'موبايل بدون إنترنت',
+    subtitle: 'B2B Sales, Inventory & Accounting Management',
+    subtitleAr: 'إدارة المبيعات الميدانية والمخزون والحسابات',
+    category: 'Mobile App',
+    categoryAr: 'تطبيق موبايل',
     imagesFolder: 'infosas-sales',
     shortDescription:
-      'Offline-first B2B sales & accounting app with Hive local stock validation, invoice sync queues, and Bluetooth thermal printing.',
+      'B2B sales & accounting app featuring offline invoice issuance with Hive caching & online sync, local stock validation, and Bluetooth thermal printing.',
     shortDescriptionAr:
-      'تطبيق مبيعات B2B ومحاسبة يعمل بدون إنترنت مع التحقق المحلي من المخزون بـ Hive وطباعة الفواتير عبر طابعات البلوتوث الحرارية.',
+      'تطبيق مبيعات B2B ومحاسبة يدعم إصدار الفواتير في وضع عدم الاتصال ومزامنتها تلقائياً عند توفر الإنترنت، مع التحقق من المخزون وطباعة البلوتوث الحرارية.',
     overview:
-      'Infosas Sales is a Flutter mobile application developed at Infosas for sales representatives, supporting sales operations, inventory management, and accounting workflows. Representatives follow their daily client visits, record the visit outcome, build orders from available stock, issue sales invoices and returns, record receipt vouchers, and print invoices as PDF or on a Bluetooth thermal printer. The app is offline-first, so these sales workflows continue when internet connectivity is unavailable.',
+      'Infosas Sales is a Flutter mobile application developed at Infosas for sales representatives, supporting sales operations, inventory management, and accounting workflows. Representatives follow their daily client visits, record the visit outcome, build orders from available stock, issue sales invoices and returns, record receipt vouchers, and print invoices as PDF or on a Bluetooth thermal printer. Specifically, the invoice issuance feature supports offline mode—allowing reps to create invoices without internet and upload them online once connectivity is restored.',
     overviewAr:
-      'Infosas Sales هو تطبيق Flutter للموبايل تم تطويره في شركة Infosas لمندوبي المبيعات، لدعم عمليات البيع وإدارة المخزون وتدفقات المحاسبة. يتابع المندوبون زياراتهم اليومية للعملاء، ويسجلون نتيجة الزيارة، وينشئون الطلبات من المخزون المتاح، ويصدرون فواتير المبيعات والمرتجعات، ويسجلون سندات القبض، ويطبعون الفواتير بصيغة PDF أو عبر طابعة حرارية بالبلوتوث، مع دعم كامل للعمل بدون إنترنت (Offline-First).',
-    role: 'Flutter Developer\n\nFlutter application development and implementation of the mobile app, including its offline-first sales workflows, local Hive storage, and REST API communication from the Flutter app using Dio.',
+      'Infosas Sales هو تطبيق Flutter للموبايل تم تطويره في شركة Infosas لمندوبي المبيعات، لدعم عمليات البيع وإدارة المخزون وتدفقات المحاسبة. يتابع المندوبون زياراتهم اليومية للعملاء، ويسجلون نتيجة الزيارة، وينشئون الطلبات من المخزون المتاح، ويصدرون فواتير المبيعات والمرتجعات، ويسجلون سندات القبض، ويطبعون الفواتير بصيغة PDF أو عبر طابعة حرارية بالبلوتوث، مع دعم ميزة إصدار الفواتير في وضع الأوفلاين ورفعها أونلاين فور عودة الاتصال بالإنترنت.',
+    role: 'Flutter Developer\n\nFlutter application development and implementation of the mobile app, including offline invoice issuance & online sync workflows using local Hive caching, and REST API communication from the Flutter app using Dio.',
     roleAr:
-      'مطور Flutter\n\nتطوير وتنفيذ تطبيق الموبايل باستخدام Flutter، بما في ذلك تدفقات المبيعات بدون إنترنت، والتخزين المحلي عبر Hive، والتواصل مع REST APIs باستخدام Dio.',
+      'مطور Flutter\n\nتطوير وتنفيذ تطبيق الموبايل باستخدام Flutter، بما في ذلك ميزة إصدار الفواتير في وضع عدم الاتصال ومزامنتها أونلاين عبر التخزين المؤقت في Hive، والتواصل مع REST APIs باستخدام Dio.',
     problem:
-      'Businesses need an efficient way to manage sales operations, inventory, and customer transactions. However, sales representatives may work in locations with unstable or unavailable internet connectivity, making it difficult to access product information, validate stock availability, and complete daily sales operations reliably.\n\nInfosas Sales addresses this challenge through an integrated sales and inventory management application designed to support offline-first workflows and help sales representatives manage their daily operations.',
+      'Businesses need an efficient way to manage sales operations, inventory, and customer transactions. However, sales representatives may work in locations with unstable or unavailable internet connectivity, making it difficult to issue invoices on the spot when the network drops.\n\nInfosas Sales addresses this challenge by enabling offline sales invoice issuance using locally cached products and stock, ensuring invoices are queued safely and uploaded online as soon as the app reconnects.',
     problemAr:
-      'تحتاج الشركات إلى طريقة فعالة لإدارة عمليات المبيعات والمخزون ومعاملات العملاء، إلا أن مندوبي المبيعات قد يعملون في مواقع ذات اتصال إنترنت غير مستقر أو منقطع، مما يصعّب الوصول إلى بيانات المنتجات والتحقق من توفر المخزون وإتمام عمليات البيع اليومية بموثوقية.\n\nيعالج تطبيق Infosas Sales هذا التحدي من خلال تطبيق متكامل لإدارة المبيعات والمخزون مصمم لدعم العمل بدون إنترنت ومساعدة المندوبين على إدارة عملياتهم اليومية.',
+      'تحتاج الشركات إلى طريقة فعالة لإدارة عمليات المبيعات والمخزون ومعاملات العملاء، إلا أن مندوبي المبيعات قد يعملون في مواقع ذات اتصال إنترنت غير مستقر أو منقطع، مما يصعّب إصدار الفواتير للعملاء أثناء انقطاع الشبكة.\n\nيعالج تطبيق Infosas Sales هذا التحدي من خلال إتاحة إصدار فواتير المبيعات في وضع الأوفلاين اعتماداً على البيانات المخزنة مؤقتاً، مع حفظ الفواتير ورفعها أونلاين بمجرد عودة الاتصال بالإنترنت.',
     solution:
-      'Offline-first architecture: products, stock quantities, and invoices are stored locally in Hive, so stock validation and invoice creation do not depend on a connection. Invoices created offline stay in the Unsynced list until they are sent to the server, then appear under Synced. Server communication uses REST APIs through Dio where applicable, and state is managed with BLoC/Cubit where applicable. Invoices are rendered as PDF documents for saving or sharing, and sent directly to Bluetooth thermal printers from the device.',
+      'Targeted offline support for invoice issuance: products, stock quantities, and offline-created invoices are cached locally in Hive so representatives can validate stock and issue sales invoices even without an internet connection. Offline invoices remain in the Unsynced list until the app reconnects to the internet, where they are uploaded to the server and moved to the Synced list. Online operations and synchronization use REST APIs via Dio with BLoC/Cubit state management, alongside PDF invoice generation and direct Bluetooth thermal printing.',
     solutionAr:
-      'معمارية Offline-First: يتم تخزين المنتجات وكميات المخزون والفواتير محلياً في Hive، بحيث لا يعتمد التحقق من المخزون وإنشاء الفواتير على توفر الاتصال. تبقى الفواتير المنشأة بدون إنترنت في قائمة Unsynced حتى يتم إرسالها إلى الخادم لتنتقل إلى قائمة Synced. يتم التواصل مع الخادم عبر REST APIs باستخدام Dio وإدارة الحالة عبر BLoC/Cubit، كما يتم توليد الفواتير كملفات PDF للحفظ والمشاركة وإرسالها مباشرة إلى طابعات البلوتوث الحرارية.',
+      'دعم مخصص للعمل بدون إنترنت لميزة إصدار الفواتير: يتم تخزين المنتجات وكميات المخزون والفواتير محلياً في Hive ليتمكن المندوب من التحقق من المخزون وإصدار الفواتير حتى عند انقطاع الإنترنت. تبقى الفواتير المنشأة في وضع الأوفلاين داخل قائمة Unsynced، وعند توصيل التطبيق بالإنترنت يتم رفعها أونلاين إلى الخادم لتنتقل إلى قائمة Synced. تعتمد العمليات المتصلة والمزامنة على REST APIs عبر Dio مع إدارة الحالة بـ BLoC/Cubit، وتوليد فواتير PDF والطباعة الحرارية عبر البلوتوث.',
     architectureNote:
-      'Offline-first architecture: products, stock quantities, and invoices are stored locally in Hive, so stock validation and invoice creation do not depend on a connection. Invoices created offline stay in the Unsynced list until they are sent to the server, then appear under Synced. Server communication uses REST APIs through Dio where applicable, and state is managed with BLoC/Cubit where applicable. Invoices are rendered as PDF documents for saving or sharing, and sent directly to Bluetooth thermal printers from the device.',
+      'Hybrid online/offline invoice workflow: online REST APIs via Dio and BLoC/Cubit state management, paired with local Hive caching for product stock and offline invoice issuance. Invoices created offline are queued under Unsynced and uploaded online to the server once internet connectivity is restored, moving to Synced. Invoices are also rendered as PDF documents and printed directly via Bluetooth thermal printers.',
     architectureNoteAr:
-      'معمارية Offline-First: يتم تخزين المنتجات وكميات المخزون والفواتير محلياً في Hive، بحيث لا يعتمد التحقق من المخزون وإنشاء الفواتير على توفر الاتصال. تبقى الفواتير المنشأة بدون إنترنت في قائمة Unsynced حتى يتم إرسالها إلى الخادم لتنتقل إلى قائمة Synced. يتم التواصل مع الخادم عبر REST APIs باستخدام Dio وإدارة الحالة عبر BLoC/Cubit، كما يتم توليد الفواتير كملفات PDF للحفظ والمشاركة وإرسالها مباشرة إلى طابعات البلوتوث الحرارية.',
+      'معمارية هجينة (أونلاين مع دعم الأوفلاين لإصدار الفواتير): تواصل عبر REST APIs باستخدام Dio وإدارة الحالة بـ BLoC/Cubit، مع تخزين مؤقت في Hive لبيانات المخزون وإصدار الفواتير في وضع عدم الاتصال. تُحفظ الفواتير المنشأة أوفلاين في تبويب Unsynced وتُرفع أونلاين إلى الخادم بمجرد توفر الإنترنت لتنتقل إلى Synced، مع دعم PDF والطباعة الحرارية بالبلوتوث.',
     keyFeatures: [
       'Sales transactions: daily client visits, visit confirmation with outcomes (sales invoice, sales return, collection, or no-sale reason), cart, discounts, and cash, card, or deferred payment',
       'Product and stock management: product lists with available quantities per warehouse, with local stock validation that blocks out-of-stock items from the cart',
-      'Offline operations: invoices are kept locally and separated into Synced and Unsynced tabs',
+      'Offline invoice issuance & online sync: sales invoices can be issued offline and queued in the Unsynced tab, then uploaded online to the Synced tab once connected to the internet',
       'Sales invoices with tax and net totals, sales returns by item quantity, and receipt vouchers',
       'PDF invoice generation and direct Bluetooth thermal printing',
       'Reports such as daily sales, collections, item balance, and client statements',
@@ -216,7 +220,7 @@ export const PROJECTS: ProjectItem[] = [
     keyFeaturesAr: [
       'معاملات المبيعات: الزيارات اليومية للعملاء، وتأكيد الزيارة بالنتيجة (فاتورة مبيعات، مرتجع مبيعات، تحصيل، أو سبب عدم البيع)، والسلة، والخصومات، والدفع النقدي أو بالبطاقة أو الآجل',
       'إدارة المنتجات والمخزون: قوائم المنتجات بالكميات المتاحة لكل مستودع مع التحقق المحلي الذي يمنع إضافة الأصناف غير المتوفرة إلى السلة',
-      'العمليات بدون إنترنت: حفظ الفواتير محلياً وفصلها إلى تبويبي Synced و Unsynced',
+      'إصدار الفواتير أوفلاين ورفعها أونلاين: إمكانية إصدار فاتورة المبيعات بدون إنترنت وحفظها في تبويب Unsynced، ثم رفعها تلقائياً/يدوياً إلى الخادم لتظهر في تبويب Synced عند الاتصال بالإنترنت',
       'فواتير المبيعات بالضرائب وصافي الإجمالي، ومرتجعات المبيعات بكمية الصنف، وسندات القبض',
       'إنشاء فواتير PDF والطباعة الحرارية المباشرة عبر البلوتوث',
       'تقارير المبيعات اليومية، والتحصيلات، وأرصدة الأصناف، وكشوف حسابات العملاء',
@@ -346,6 +350,89 @@ export const PROJECTS: ProjectItem[] = [
     isMobileApp: true,
   },
   {
+    slug: 'flosy',
+    title: 'Flosy (فلوسي)',
+    titleAr: 'فلوسي (Flosy)',
+    subtitle: "Gam'eya, Personal Debts, Installments & Daily Expenses Manager",
+    subtitleAr: 'مدير الجمعيات والديون الشخصية والأقساط والمصروفات اليومية',
+    category: 'Fintech · Offline-First',
+    categoryAr: 'تطبيق مالي · بدون إنترنت',
+    accentColor: 'teal',
+    imagesFolder: 'flosy',
+    engineeringHighlights: [
+      'Feature-First MVVM',
+      'Encrypted Hive (AES-256)',
+      '100% Offline-First RTL',
+      'Biometric + PIN Lock',
+    ],
+    engineeringHighlightsAr: [
+      'معمارية Feature-First MVVM',
+      'تشفير Hive بمفتاح AES-256',
+      'يعمل 100% بدون إنترنت · RTL',
+      'قفل بالبصمة ورمز PIN',
+    ],
+    shortDescription:
+      "100% Arabic offline-first Fintech app managing rotating savings (Gam'eya), personal debts, installments, and daily expenses with AES-256 encrypted Hive storage.",
+    shortDescriptionAr:
+      'تطبيق مالي عربي 100% يعمل بدون إنترنت لإدارة الجمعيات والديون الشخصية والأقساط والمصروفات اليومية مع تشفير محلي AES-256 عبر Hive.',
+    overview:
+      "Flosy (فلوسي) is a 100% Arabic (RTL) offline-first personal finance mobile app crafted with Material 3 (Light & Dark themes) in a clean Deep Emerald Teal Fintech aesthetic (#0F766E & #14B8A6) and Cairo typography. It unifies rotating savings clubs (Gam'eya), personal debts, monthly installments, daily cash expenses, and financial analytics into a single encrypted on-device ledger with zero backend dependency.",
+    overviewAr:
+      'فلوسي (Flosy) هو تطبيق مالي شخصي عربي 100% (RTL) يعمل بالكامل بدون إنترنت، مصمم بـ Material 3 (الوضع الفاتح والداكن) وبواجهة Fintech أنيقة باللون الأخضر الزمردي (#0F766E و #14B8A6) وخط Cairo. يجمع التطبيق إدارة الجمعيات، والديون الشخصية، والأقساط الشهرية، والمصروفات اليومية، والتحليلات المالية في سجل واحد مشفّر محلياً على الجهاز دون أي اعتماد على خادم خارجي.',
+    role: 'Sole Flutter Developer & Architect\n\nDesigned and engineered the complete application end-to-end using strict Feature-First MVVM, BLoC/Cubit state management, AES-256 encrypted Hive persistence, custom financial calculation logic (half-share Gam\'eya slots, net person-grouped debts, installment auto-progress), Arabic PDF reporting, local biometric/PIN security, and scheduled due-date notifications.',
+    roleAr:
+      'مطور ومعماري التطبيق بالكامل (Flutter)\n\nتصميم وتطوير التطبيق بالكامل باستخدام معمارية Feature-First MVVM وإدارة الحالة بـ BLoC/Cubit، مع تشفير قاعدة بيانات Hive بمفتاح AES-256، ومنطق مالي متكامل (توزيع أنصبة الجمعيات 0.5 / 1 / 2، صافي الديون لكل شخص، وتتبع الأقساط)، وتوليد تقارير PDF عربية، والحماية بالبصمة، وإشعارات المواعيد المجدولة.',
+    problem:
+      'In many households and communities, tracking rotating savings clubs ("Gam\'eya"), personal loans/debts, monthly installments, and daily cash expenses still relies on scattered paper ledgers or chat messages—leading to forgotten due dates, calculation errors, and privacy concerns.\n\nFlosy replaces paper notebooks with a fast, 100% offline-first, privacy-focused mobile app where all financial records remain strictly on the user’s device.',
+    problemAr:
+      'في كثير من الأسر والمجتمعات، لا يزال تتبع الجمعيات، والديون الشخصية، والأقساط الشهرية، والمصروفات النقدية اليومية يعتمد على دفاتر ورقية متفرقة أو رسائل محادثة، مما يسبب نسيان مواعيد السداد وأخطاء الحسابات ومخاوف الخصوصية.\n\nيستبدل تطبيق فلوسي الدفاتر الورقية بتطبيق سريع يركز على الخصوصية ويعمل 100% بدون إنترنت مع بقاء كافة السجلات المالية مشفرة بالكامل على جهاز المستخدم.',
+    solution:
+      'Engineered with strict Feature-First MVVM, BLoC/Cubit (flutter_bloc + equatable), get_it dependency injection, and go_router (StatefulShellRoute persistent 5-tab navigation + AppBar routes for Analytics & Settings). Local persistence runs on Hive encrypted with HiveAesCipher (256-bit AES key stored via flutter_secure_storage) and code-generated TypeAdapters, paired with fl_chart visualizations, Arabic PDF export, JSON backup/restore, local_auth biometric/PIN security, scheduled notifications, and one-tap WhatsApp reminders.',
+    solutionAr:
+      'تم بناء التطبيق بمعمارية Feature-First MVVM مع BLoC/Cubit و get_it لحقن التبعيات و go_router (شريط تنقل سفلي ثابت من 5 تبويبات عبر StatefulShellRoute مع مسارات منفصلة للتحليلات والإعدادات). تعتمد البيانات المحلية على Hive المشفر عبر HiveAesCipher (مفتاح AES-256 محفوظ في flutter_secure_storage) مع رسوم fl_chart البيانية، وتقارير PDF عربية، والنسخ الاحتياطي JSON، وقفل البصمة وPIN، والتنبيهات المجدولة، وتذكيرات واتساب.',
+    architectureNote:
+      'Strict Feature-First MVVM architecture separating UI Views, Cubit/BLoC ViewModels, and encrypted Hive Repositories via get_it. Secured with 256-bit HiveAesCipher + flutter_secure_storage, routed via go_router StatefulShellRoute, and equipped with fl_chart analytics, Arabic PDF generation (pdf + printing), JSON Backup/Restore (share_plus + file_picker), local_auth, flutter_local_notifications + timezone, url_launcher, and local receipt attachments (image_picker + path_provider).',
+    architectureNoteAr:
+      'معمارية Feature-First MVVM صارمة تفصل واجهات العرض عن Cubit/BLoC ومستودعات Hive المشفرة عبر get_it. مؤمّن بتشفير HiveAesCipher 256-bit و flutter_secure_storage، مع تنقل go_router StatefulShellRoute، ورسوم fl_chart، وتقارير PDF عربية، ونسخ احتياطي JSON، وقفل البصمة وPIN، وإشعارات مجدولة، وتذكيرات واتساب، ومرفقات الإيصالات المحلية.',
+    keyFeatures: [
+      'Executive Dashboard: Real-time summary cards for Receivables ("ليك"), Payables ("عليك"), Current Month Obligations, Today\'s Expenses, 7-day "Due Soon" feed, and a Quick-Action bottom sheet',
+      'Daily Expenses Tracker: Sub-10-second quick-entry sheet (autofocused numeric input, 8 color-coded categories, Today/Yesterday chips, last-used payment method), category progress breakdown, filters, tap-to-edit, and swipe-to-delete with Undo',
+      'Gam\'eya (Rotating Savings) Manager: Organizer & Participant modes, horizontal month strip, half-share (0.5 / 1.0 / 2.0) slot validation, partial payment badges, turn swapping, receipt previews, WhatsApp reminders, and Arabic PDF report export',
+      'Personal Debts Ledger: Person-grouped net balances, search by name/phone, status filters (All / Lent / Borrowed / Settled), chronological transaction timeline with local receipt images, and soft-delete archiving for active obligations',
+      'Installments Tracker: Automated remaining balance and progress tracking with a monthly checklist that cancels scheduled reminders once paid',
+      'Financial Analytics: 6-month projected obligations stacked bar chart (Gam\'eya + Installments) and portfolio breakdown pie chart via fl_chart, accessible from the AppBar',
+      'Privacy, Security & Backup: Biometric/4-digit PIN lock screen (local_auth), customizable WhatsApp reminder templates, scheduled due-date notifications, multi-currency support, and full encrypted JSON backup & restore',
+    ],
+    keyFeaturesAr: [
+      'لوحة تحكم تنفيذية: بطاقات فورية لإجمالي المستحقات ("ليك") والديون ("عليك") والتزامات الشهر الحالي ومصروفات اليوم وقائمة المستحق خلال 7 أيام وقائمة إضافة سريعة',
+      'تتبع المصروفات اليومية: إدخال سريع في أقل من 10 ثوانٍ (إدخال رقمي تلقائي، 8 فئات ملونة، اختصارات اليوم/أمس، حفظ آخر وسيلة دفع)، توزيع حسب الفئة، فلاتر زمنية وفئوية، وتعديل بالضغط أو حذف بالسحب مع تراجع',
+      'إدارة الجمعيات (Gam\'eya): وضع المنظم والمشترك، شريط أشهر أفقي، التحقق من أنصبة 0.5 / 1.0 / 2.0، شارات السداد الجزئي، تبديل الأدوار، معاينة الإيصالات، تذكيرات واتساب، وتصدير تقارير PDF عربية',
+      'دفتر الديون الشخصية: تجميع صافي الرصيد لكل شخص، بحث بالاسم أو الهاتف، فلاتر الحالة (الكل / ليك / عليك / مسدد)، سجل زمني للحركات مع صور الإيصالات المحلية، وأرشفة ذكية لجهات الاتصال ذات الالتزامات النشطة',
+      'متابعة الأقساط: حساب تلقائي للمتبقي ونسبة الإنجاز مع قائمة شهرية تلغي الإشعارات المجدولة تلقائياً عند السداد',
+      'التحليلات المالية: رسم بياني شريطي مكدس للالتزامات المتوقعة لـ 6 أشهر (جمعيات + أقساط) ورسم دائري لتوزيع المحفظة عبر fl_chart',
+      'الخصوصية والأمان والنسخ الاحتياطي: شاشة قفل بالبصمة أو رمز PIN من 4 أرقام، قوالب رسائل واتساب قابلة للتخصيص، تنبيهات مواعيد الاستحقاق، دعم عملات متعددة، وتصدير/استعادة نسخة احتياطية JSON كاملة',
+    ],
+    technologies: [
+      'Flutter',
+      'Dart',
+      'MVVM',
+      'BLoC / Cubit',
+      'Hive (AES-256)',
+      'Secure Storage',
+      'GoRouter',
+      'get_it',
+      'fl_chart',
+      'Arabic PDF',
+      'Biometric Auth',
+      'Local Notifications',
+      'RTL / Localization',
+    ],
+    links: {
+      github: 'https://github.com/ENGMohamedAbdo-55/Fosy-App',
+    },
+    isMobileApp: true,
+  },
+  {
     slug: 'green-cycle',
     title: 'Green Cycle App',
     titleAr: 'تطبيق Green Cycle (إعادة التدوير)',
@@ -431,9 +518,9 @@ export const EXPERIENCES: ExperienceItem[] = [
           'تطوير وصيانة تطبيق Infosas-HR باستخدام Cubit ومبدأ فصل الواجهات (ISP) لفصل خدمات الموارد البشرية ودعم إجازات وحضور الموظفين.',
       },
       {
-        text: 'Engineered Infosas-Sales, an offline-first B2B sales and accounting application using Hive for local stock validation, with voucher management and Bluetooth thermal printing for PDF invoices.',
+        text: 'Engineered Infosas-Sales, a B2B sales and accounting application featuring offline invoice issuance (cached locally in Hive and uploaded online once connected), local stock validation, voucher management, and Bluetooth thermal printing for PDF invoices.',
         textAr:
-          'هندسة تطبيق Infosas-Sales للمبيعات الميدانية والمحاسبة دون اتصال باستخدام Hive للتحقق المحلي من المخزون وإدارة السندات والطباعة الحرارية لفواتير PDF.',
+          'هندسة تطبيق Infosas-Sales للمبيعات الميدانية والمحاسبة مع ميزة إصدار الفواتير في وضع عدم الاتصال (تُخزن مؤقتاً في Hive وتُرفع أونلاين عند الاتصال بالإنترنت) والتحقق المحلي من المخزون وإدارة السندات والطباعة الحرارية لفواتير PDF.',
       },
       {
         text: 'Built a responsive corporate Flutter Web platform, Asallah Tech, integrating Google Tag Manager (GTM) for event tracking and automated Google Sheets form submissions.',
@@ -450,6 +537,30 @@ export const EXPERIENCES: ExperienceItem[] = [
         text: 'Implemented Firebase Authentication, local data storage, and cross-platform releases to Google Play, the App Store, and the web through CI/CD pipelines using Git.',
         textAr:
           'تنفيذ مصادقة Firebase والتخزين المحلي وإطلاق الإصدارات عبر المنصات إلى Google Play وApp Store والويب عبر مسارات CI/CD باستخدام Git.',
+      },
+    ],
+  },
+  {
+    id: 'freelance',
+    role: 'Freelance Flutter Developer',
+    roleAr: 'مطور Flutter مستقل (Freelance)',
+    company: 'Self-Employed / Freelance',
+    companyAr: 'عمل حر (Freelance)',
+    location: 'Remote · Egypt',
+    locationAr: 'عن بُعد · مصر',
+    period: '2023 – Present',
+    periodAr: '2023 – حتى الآن',
+    highlights: [
+      {
+        text: "Engineered Flosy (فلوسي), a 100% Arabic (RTL) offline-first personal finance Flutter app for Gam'eya, personal debts, installments, and daily expenses using strict Feature-First MVVM, BLoC/Cubit, get_it, GoRouter, and AES-256 encrypted Hive storage.",
+        textAr:
+          'هندسة وتطوير تطبيق فلوسي (Flosy)، وهو تطبيق مالي شخصي عربي 100% (RTL) يعمل بدون إنترنت لإدارة الجمعيات والديون والأقساط والمصروفات اليومية باستخدام Feature-First MVVM و BLoC/Cubit و get_it و GoRouter وتشفير Hive بمفتاح AES-256.',
+        metric: 'AES-256 · Offline-First',
+      },
+      {
+        text: 'Implemented fl_chart analytics, Arabic PDF report exports, encrypted JSON backup/restore, biometric & 4-digit PIN lock (local_auth), scheduled due-date notifications, and WhatsApp reminder templates.',
+        textAr:
+          'تنفيذ تحليلات fl_chart البيانية، وتصدير تقارير PDF عربية، والنسخ الاحتياطي والاستعادة بصيغة JSON، وقفل البصمة ورمز PIN، وتنبيهات مواعيد الاستحقاق المجدولة، وقوالب تذكير واتساب.',
       },
     ],
   },

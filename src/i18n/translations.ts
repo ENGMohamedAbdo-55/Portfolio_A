@@ -25,7 +25,7 @@ export const TRANSLATIONS = {
       downloadCv: 'Download CV',
       viewProjects: 'View Projects',
       stats: {
-        projectsNumber: '6',
+        projectsNumber: '7',
         projectsTitle: 'TOTAL PROJECTS',
         projectsSub: 'Mobile & Web solutions crafted',
         certsNumber: '5',
@@ -54,7 +54,8 @@ export const TRANSLATIONS = {
       detailsBtn: 'Details',
       liveSite: 'Live Site',
       googlePlay: 'Google Play',
-      github: 'GitHub',
+      github: 'View on GitHub',
+      featuredBadge: 'Featured Case Study',
       noScreenshotsHint: 'Interactive Preview',
     },
     projectDetail: {
@@ -127,7 +128,7 @@ export const TRANSLATIONS = {
       downloadCv: 'تحميل السيرة الذاتية',
       viewProjects: 'عرض المشاريع',
       stats: {
-        projectsNumber: '6',
+        projectsNumber: '7',
         projectsTitle: 'إجمالي المشاريع',
         projectsSub: 'تطبيقات موبايل ومنصات ويب',
         certsNumber: '5',
@@ -156,7 +157,8 @@ export const TRANSLATIONS = {
       detailsBtn: 'التفاصيل',
       liveSite: 'الموقع المباشر',
       googlePlay: 'Google Play',
-      github: 'GitHub',
+      github: 'عرض على GitHub',
+      featuredBadge: 'مشروع مميز',
       noScreenshotsHint: 'معاينة تفاعلية',
     },
     projectDetail: {
