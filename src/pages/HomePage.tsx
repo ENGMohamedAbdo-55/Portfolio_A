@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { HeroSection } from '../components/HeroSection';
 import { AboutSection, type PortfolioTab } from '../components/AboutSection';
 import { ExperienceSection } from '../components/ExperienceSection';
+import { ExtensionSpotlightSection } from '../components/ExtensionSpotlightSection';
 import { PortfolioSection } from '../components/PortfolioSection';
 import { ContactSection } from '../components/ContactSection';
 import type { Lang } from '../i18n/translations';
@@ -31,6 +32,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang }) => {
       <HeroSection lang={lang} />
       <AboutSection lang={lang} onSelectPortfolioTab={setActiveTab} />
       <ExperienceSection lang={lang} />
+      <ExtensionSpotlightSection lang={lang} />
       <PortfolioSection lang={lang} activeTab={activeTab} onTabChange={setActiveTab} />
       <ContactSection lang={lang} />
     </main>

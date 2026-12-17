@@ -8,4 +8,5 @@ declare module 'virtual:public-assets' {
   }
 
   export const publicImageFolders: Record<string, ScannedAsset[]>;
+  export const publicResourceFiles: ScannedAsset[];
 }

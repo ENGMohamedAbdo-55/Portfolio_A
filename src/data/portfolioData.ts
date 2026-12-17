@@ -3,6 +3,15 @@ export interface ProjectLinkSet {
   appStore?: string;
   website?: string;
   github?: string;
+  vsCodeMarketplace?: string;
+}
+
+export interface ExtensionMetadata {
+  id: string;
+  version: string;
+  license: string;
+  previewAssetPath: string;
+  iconAssetPath: string;
 }
 
 export interface ProjectItem {
@@ -14,7 +23,7 @@ export interface ProjectItem {
   category: string;
   categoryAr: string;
   imagesFolder?: string;
-  customPreview?: 'emerald-recycle' | 'indigo-dashboard';
+  customPreview?: 'emerald-recycle' | 'indigo-dashboard' | 'vscode-hive-guard';
   shortDescription: string;
   shortDescriptionAr: string;
   overview: string;
@@ -35,7 +44,10 @@ export interface ProjectItem {
   links: ProjectLinkSet;
   isMobileApp: boolean;
   featured?: boolean;
-  accentColor?: 'teal' | 'purple';
+  accentColor?: 'teal' | 'purple' | 'cyan';
+  publishedBadge?: string;
+  publishedBadgeAr?: string;
+  extensionMeta?: ExtensionMetadata;
   engineeringHighlights?: string[];
   engineeringHighlightsAr?: string[];
 }
@@ -433,6 +445,92 @@ export const PROJECTS: ProjectItem[] = [
     isMobileApp: true,
   },
   {
+    slug: 'hive-schema-guard',
+    title: 'Hive Schema Guard',
+    titleAr: 'Hive Schema Guard (إضافة VS Code)',
+    subtitle:
+      'Static analyzer, interactive Schema Map, 1-click Quick Fixes, and Git HEAD breaking-change guard for Flutter & Dart apps using Hive / hive_ce.',
+    subtitleAr:
+      'محلل ثابت وخريطة مخطط تفاعلية وإصلاحات سريعة بنقرة واحدة وحارس تغييرات Git HEAD لتطبيقات Flutter و Dart المعتمدة على Hive / hive_ce.',
+    category: 'Developer Tool · VS Code Extension',
+    categoryAr: 'أداة مطورين · إضافة VS Code',
+    imagesFolder: 'hive-schema-guard',
+    customPreview: 'vscode-hive-guard',
+    accentColor: 'cyan',
+    publishedBadge: 'Published on VS Code Marketplace',
+    publishedBadgeAr: 'منشورة على VS Code Marketplace',
+    extensionMeta: {
+      id: '30208191201951.hive-schema-guard',
+      version: 'v0.1.0',
+      license: 'MIT License',
+      previewAssetPath: 'resources/preview.png',
+      iconAssetPath: 'resources/icon.png',
+    },
+    engineeringHighlights: [
+      'TypeScript (Strict Mode)',
+      'Zero Runtime Dependencies',
+      '300ms Debounced Analysis',
+      'Git HEAD Breaking-Change Guard',
+    ],
+    engineeringHighlightsAr: [
+      'TypeScript (Strict Mode)',
+      'بدون أي اعتماديات تشغيل خارجية',
+      'تحليل حي خلال 300ms',
+      'حارس تغييرات Git HEAD',
+    ],
+    shortDescription:
+      'Published VS Code extension preventing HiveError crashes and local DB corruption with real-time typeId/HiveField conflict detection, Git HEAD guards, and 1-click Quick Fixes.',
+    shortDescriptionAr:
+      'إضافة VS Code منشورة تمنع أعطال HiveError وتلف قاعدة البيانات المحلية عبر كشف تعارضات typeId و HiveField فورياً وحماية تغييرات Git HEAD والإصلاح بنقرة واحدة.',
+    overview:
+      'Hive Schema Guard is a published Visual Studio Code extension for the Flutter & Dart ecosystem supporting Hive and hive_ce. It provides real-time static analysis, an interactive "Hive Schema Map" sidebar explorer, 1-click Quick Fixes, and a Git HEAD breaking-change guard—engineered in strict TypeScript with a custom offset-preserving Dart static parser and zero external runtime dependencies.',
+    overviewAr:
+      'Hive Schema Guard هي إضافة منشورة لـ Visual Studio Code مخصصة لمنظومة Flutter و Dart ومكتبات Hive و hive_ce. توفر تحليلاً ثابتاً فورياً، ومستكشف "Hive Schema Map" تفاعلي في الشريط الجانبي، وإصلاحات سريعة بنقرة واحدة، وحارس تغييرات كاسرة مقارنة بـ Git HEAD—ومبنية بـ TypeScript الصارم مع محلل Dart مخصص يحافظ على المواقع بدون أي اعتماديات تشغيل خارجية.',
+    role: 'Creator & Maintainer\n\nArchitected and published the complete VS Code extension—building the custom offset-preserving Dart static parser (zero external runtime dependencies), diagnostic & CodeAction Quick Fix providers, TreeDataProvider sidebar explorer, Git CLI HEAD diffing, and Marketplace release.',
+    roleAr:
+      'المبتكر والمطور الرئيسي\n\nتصميم وبناء ونشر إضافة VS Code بالكامل—بما في ذلك محلل Dart الثابت المخصص بدون اعتماديات خارجية، ومزود التشخيصات والإصلاحات السريعة، ومستكشف الشريط الجانبي التفاعلي، وفحص فروقات Git HEAD، والنشر على المتجر.',
+    problem:
+      'In offline-first Flutter and Dart apps using Hive or hive_ce, subtle schema mistakes—such as typeId collisions across files, out-of-range typeIds, duplicate @HiveField indices, unregistered adapters, or breaking edits to committed fields—do not fail at Dart compile time. Instead, they cause runtime HiveError crashes or silent local database corruption on user devices.',
+    problemAr:
+      'في تطبيقات Flutter و Dart المعتمدة على Hive أو hive_ce، قد تؤدي أخطاء المخطط الدقيقة—مثل تكرار typeId عبر الملفات، أو القيم خارج النطاق، أو تكرار فهارس @HiveField، أو نسيان تسجيل المحولات، أو تعديلات كاسرة لحقول محفوظة مسبقاً—إلى أعطال HiveError أثناء التشغيل أو تلف صامت لقاعدة البيانات المحلية دون أن يكتشفها مترجم Dart.',
+    solution:
+      'Built a fast, zero-dependency static analyzer inside VS Code using a custom offset-preserving Dart parser in strict TypeScript and Git CLI integration (git show HEAD). Every 300ms on file edits, it scans the workspace for schema conflicts and breaking changes against HEAD, surfaces actionable diagnostics with 1-click Quick Fixes, and renders a navigable Hive Schema Map directly in the VS Code sidebar.',
+    solutionAr:
+      'تم بناء محلل ثابت فائق السرعة داخل VS Code باستخدام محلل Dart مخصص بـ TypeScript الصارم وتكامل مع Git CLI (git show HEAD) دون أي اعتماديات تشغيل خارجية. يقوم بفحص مساحة العمل خلال 300ms لاكتشاف التعارضات والتعديلات الكاسرة مقارنة بـ HEAD، مع توفير إصلاحات سريعة بنقرة واحدة وخريطة تفاعلية لجميع نماذج وحقول Hive.',
+    architectureNote:
+      'Engineered in strict TypeScript using the VS Code Extension API, a custom offset-preserving Dart static parser (zero external runtime dependencies), and Git CLI integration (git show HEAD). Supports 300ms debounced live scanning plus configurable enableGitDiffCheck, checkUnregisteredAdapters, and excludePatterns settings.',
+    architectureNoteAr:
+      'مبنية بـ TypeScript (Strict Mode) باستخدام VS Code Extension API ومحلل Dart ثابت مخصص يحافظ على الإزاحات النصية (بدون اعتماديات تشغيل خارجية) وتكامل Git CLI (git show HEAD)، مع فحص مباشر بتأخير 300ms وإعدادات قابلة للتخصيص مثل enableGitDiffCheck و checkUnregisteredAdapters و excludePatterns.',
+    keyFeatures: [
+      'Real-Time Conflict Detection: Flags out-of-range typeIds (outside 0..223), duplicate typeIds across the workspace, duplicate @HiveField indices inside classes/enums, and missing Hive.registerAdapter(...) calls in lib/',
+      'Git HEAD Breaking-Change Guard: Compares modified Dart models against Git HEAD (git show HEAD) and warns when committed @HiveField indices are removed, renamed, or change type',
+      '1-Click Quick Fixes: Automatically replaces conflicting/invalid typeIds with the next available ID (0..223) and reassigns duplicate @HiveField indices to the smallest unused index',
+      'Interactive Sidebar Explorer ("Hive Schema Map"): Displays the next available typeId (click to copy), total models & error counts, and expandable @HiveType models/fields sorted by typeId with click-to-jump code navigation',
+      'Configurable & Live Analysis: Supports 300ms debounced live scanning along with enableGitDiffCheck, checkUnregisteredAdapters, and excludePatterns settings',
+    ],
+    keyFeaturesAr: [
+      'اكتشاف التعارضات فورياً: رصد قيم typeId خارج النطاق (0..223)، وتكرار typeId عبر المشروع، وتكرار فهارس @HiveField داخل الكلاسات والـ enums، واستدعاءات Hive.registerAdapter(...) المفقودة داخل lib/',
+      'حارس التغييرات الكاسرة مقارنة بـ Git HEAD: مقارنة نماذج Dart المعدلة مع Git HEAD (git show HEAD) والتنبيه عند حذف أو إعادة تسمية أو تغيير نوع حقل @HiveField محفوظ مسبقاً',
+      'إصلاحات سريعة بنقرة واحدة: استبدال قيم typeId المتعارضة أو غير الصالحة بأقرب رقم متاح (0..223) وإعادة ترقيم فهارس @HiveField المكررة لأصغر فهرس غير مستخدم',
+      'مستكشف الشريط الجانبي التفاعلي ("Hive Schema Map"): يعرض أقرب typeId متاح (نسخ بنقرة)، وإجمالي النماذج والأخطاء، وشجرة قابلة للتوسيع لنماذج @HiveType مرتبة حسب typeId مع الانتقال المباشر للكود',
+      'تحليل مباشر وإعدادات مرنة: فحص تلقائي بتأخير 300ms مع إعدادات enableGitDiffCheck و checkUnregisteredAdapters و excludePatterns',
+    ],
+    technologies: [
+      'TypeScript',
+      'VS Code Extension API',
+      'Dart Static Parser',
+      'Git CLI',
+      'Hive',
+      'Flutter',
+    ],
+    links: {
+      vsCodeMarketplace:
+        'https://marketplace.visualstudio.com/items?itemName=30208191201951.hive-schema-guard',
+      github: 'https://github.com/ENGMohamedAbdo-55/hive-schema-guard-extension',
+    },
+    isMobileApp: false,
+  },
+  {
     slug: 'green-cycle',
     title: 'Green Cycle App',
     titleAr: 'تطبيق Green Cycle (إعادة التدوير)',
@@ -700,6 +798,7 @@ export const CERTIFICATES: CertificateItem[] = [
 export const TECH_STACK: TechStackItem[] = [
   { name: 'Flutter', category: 'Core', iconKey: 'flutter', color: '#38BDF8' },
   { name: 'Dart', category: 'Core', iconKey: 'dart', color: '#22D3EE' },
+  { name: 'TypeScript', category: 'Core', iconKey: 'typescript', color: '#3178C6' },
   { name: 'Java (Basic)', category: 'Core', iconKey: 'java', color: '#FB923C' },
   { name: 'BLoC', category: 'State & Arch', iconKey: 'bloc', color: '#818CF8' },
   { name: 'Cubit', category: 'State & Arch', iconKey: 'cubit', color: '#A855F7' },

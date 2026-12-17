@@ -42,6 +42,17 @@ export const TRANSLATIONS = {
       educationLabel: 'Education',
       languagesLabel: 'Languages',
     },
+    extensionSpotlight: {
+      eyebrow: 'Published VS Code Extension · Built for Flutter & Dart',
+      heading: 'Developer Tooling for the Flutter Ecosystem',
+      subheading:
+        'Not just an app — I engineered and published a zero-dependency VS Code extension that protects Flutter & Dart apps from Hive schema crashes before runtime.',
+      creatorPitch:
+        'Built from real-world offline-first Flutter production experience, Hive Schema Guard statically analyzes Dart models in 300ms, prevents typeId & @HiveField collisions, guards against breaking Git HEAD edits, and renders an interactive Schema Map inside VS Code.',
+      copy: 'Copy',
+      copied: 'Copied!',
+      fullCaseStudy: 'Full Case Study',
+    },
     portfolio: {
       title: 'Portfolio Showcase',
       subtitle:
@@ -55,6 +66,8 @@ export const TRANSLATIONS = {
       liveSite: 'Live Site',
       googlePlay: 'Google Play',
       github: 'View on GitHub',
+      vsCodeMarketplace: 'VS Code Marketplace',
+      installVsCode: 'Install on VS Code Marketplace',
       featuredBadge: 'Featured Case Study',
       noScreenshotsHint: 'Interactive Preview',
     },
@@ -70,6 +83,7 @@ export const TRANSLATIONS = {
       solutionLabel: 'The Solution',
       problemSolutionLabel: 'Problem & Solution',
       architectureLabel: 'Architecture & Technical Challenges',
+      extensionMetaLabel: 'Extension Metadata',
       galleryTitle: 'App Screens & Gallery',
       allRoles: 'All Screens',
       clickToZoom: 'Click image to zoom',
@@ -145,6 +159,17 @@ export const TRANSLATIONS = {
       educationLabel: 'التعليم',
       languagesLabel: 'اللغات',
     },
+    extensionSpotlight: {
+      eyebrow: 'إضافة VS Code منشورة · طوّرتها لمطوري Flutter و Dart',
+      heading: 'أداة مطوّرين منشورة لمنظومة Flutter',
+      subheading:
+        'ليست مجرد تطبيق عادي — بل إضافة VS Code طوّرتها ونشرتها رسمياً لحماية تطبيقات Flutter و Dart من أعطال Hive وتلف البيانات قبل وقت التشغيل.',
+      creatorPitch:
+        'مبنية من واقع خبرتي العملية في تطبيقات Flutter، تقوم إضافة Hive Schema Guard بفحص نماذج Dart خلال 300ms لمنع تعارضات typeId و @HiveField وحماية التغييرات الكاسرة مقارنة بـ Git HEAD مع خريطة تفاعلية داخل VS Code.',
+      copy: 'نسخ',
+      copied: 'تم النسخ!',
+      fullCaseStudy: 'تفاصيل الإضافة',
+    },
     portfolio: {
       title: 'معرض الأعمال',
       subtitle:
@@ -158,6 +183,8 @@ export const TRANSLATIONS = {
       liveSite: 'الموقع المباشر',
       googlePlay: 'Google Play',
       github: 'عرض على GitHub',
+      vsCodeMarketplace: 'VS Code Marketplace',
+      installVsCode: 'التثبيت من VS Code Marketplace',
       featuredBadge: 'مشروع مميز',
       noScreenshotsHint: 'معاينة تفاعلية',
     },
@@ -173,6 +200,7 @@ export const TRANSLATIONS = {
       solutionLabel: 'الحل',
       problemSolutionLabel: 'التحدي والحل',
       architectureLabel: 'المعمارية والتحديات التقنية',
+      extensionMetaLabel: 'بيانات الإضافة',
       galleryTitle: 'شاشات التطبيق والمعرض',
       allRoles: 'كل الشاشات',
       clickToZoom: 'اضغط على الصورة للتكبير',

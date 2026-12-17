@@ -10,6 +10,7 @@ import {
   siAndroidstudio,
   siGoogletagmanager,
   siOpenjdk,
+  siTypescript,
 } from 'simple-icons';
 import {
   Blocks,
@@ -53,6 +54,7 @@ const SIMPLE_ICON_MAP: Record<string, { path: string; title: string }> = {
   androidstudio: siAndroidstudio,
   gtm: siGoogletagmanager,
   java: siOpenjdk,
+  typescript: siTypescript,
 };
 
 export const TechIcon: React.FC<TechIconProps> = ({ iconKey, color, className = 'h-8 w-8' }) => {

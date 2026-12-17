@@ -16,10 +16,17 @@ import {
   X,
   Sparkles,
   ShieldCheck,
+  Blocks,
+  Terminal,
 } from 'lucide-react';
 import { PROJECTS, TECH_STACK } from '../data/portfolioData';
 import { TRANSLATIONS, type Lang } from '../i18n/translations';
-import { getProjectGallery, type EmaginRole, type FlosyModule } from '../utils/assetLoader';
+import {
+  getExtensionIconUrl,
+  getProjectGallery,
+  type EmaginRole,
+  type FlosyModule,
+} from '../utils/assetLoader';
 import { ProjectCustomPreview } from '../components/ProjectCustomPreview';
 import { TechIcon } from '../components/TechIcon';
 
@@ -119,9 +126,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
 
   const activeImage = filteredGallery[activeIndex] ?? filteredGallery[0];
   const features = lang === 'ar' ? project.keyFeaturesAr : project.keyFeatures;
+  const extensionIconUrl = project.extensionMeta ? getExtensionIconUrl() : null;
 
   const findTechMeta = (techLabel: string) => {
     const normalized = techLabel.toLowerCase();
+    if (normalized.includes('typescript')) return { iconKey: 'typescript', color: '#3178C6' };
+    if (normalized.includes('vs code')) return { iconKey: 'vscode', color: '#3B82F6' };
+    if (normalized.includes('parser')) return { iconKey: 'dart', color: '#38BDF8' };
+    if (normalized.includes('git cli')) return { iconKey: 'git', color: '#F97316' };
     if (normalized.includes('hive')) return { iconKey: 'hive', color: '#FACC15' };
     if (normalized.includes('fl_chart')) return { iconKey: 'chart', color: '#14B8A6' };
     if (normalized.includes('biometric')) return { iconKey: 'biometric', color: '#2DD4BF' };
@@ -181,6 +193,12 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
         >
           <div>
             <div className="flex flex-wrap items-center gap-2">
+              {project.publishedBadge && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/45 bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-200 shadow-[0_0_20px_rgba(56,189,248,0.25)]">
+                  <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+                  {lang === 'ar' ? project.publishedBadgeAr : project.publishedBadge}
+                </span>
+              )}
               {project.featured && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-200">
                   <Sparkles className="h-3.5 w-3.5 text-teal-300" />
@@ -189,7 +207,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
               )}
               <span
                 className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold ${
-                  project.accentColor === 'teal'
+                  project.accentColor === 'cyan'
+                    ? 'border-cyan-500/35 bg-cyan-500/10 text-cyan-200'
+                    : project.accentColor === 'teal'
                     ? 'border-teal-500/35 bg-teal-500/10 text-teal-200'
                     : 'border-purple-500/30 bg-purple-500/15 text-purple-200'
                 }`}
@@ -197,19 +217,45 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
                 {lang === 'ar' ? project.categoryAr : project.category}
               </span>
             </div>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              {lang === 'ar' ? project.titleAr : project.title}
-            </h1>
+
+            <div className="mt-3 flex items-center gap-4">
+              {project.extensionMeta && (
+                <div
+                  className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-cyan-400/35 bg-gradient-to-br from-cyan-500/20 to-indigo-600/20 shadow-[0_0_24px_rgba(56,189,248,0.25)]"
+                  title={project.extensionMeta.iconAssetPath}
+                >
+                  {extensionIconUrl ? (
+                    <img
+                      src={extensionIconUrl}
+                      alt={`${project.title} icon`}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <ShieldCheck className="h-7 w-7 text-cyan-300" />
+                  )}
+                </div>
+              )}
+              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                {lang === 'ar' ? project.titleAr : project.title}
+              </h1>
+            </div>
+
             <div
               className={`mt-3 h-1 w-24 rounded-full ${
-                project.accentColor === 'teal'
+                project.accentColor === 'cyan'
+                  ? 'bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-500 shadow-[0_0_16px_rgba(56,189,248,0.75)]'
+                  : project.accentColor === 'teal'
                   ? 'bg-gradient-to-r from-[#0F766E] via-[#14B8A6] to-indigo-400 shadow-[0_0_16px_rgba(20,184,166,0.75)]'
                   : 'bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-400 shadow-[0_0_16px_rgba(168,85,247,0.8)]'
               }`}
             />
             <p
               className={`mt-3 text-sm font-medium sm:text-base ${
-                project.accentColor === 'teal' ? 'text-teal-300' : 'text-indigo-300'
+                project.accentColor === 'cyan'
+                  ? 'text-cyan-300'
+                  : project.accentColor === 'teal'
+                  ? 'text-teal-300'
+                  : 'text-indigo-300'
               }`}
             >
               {lang === 'ar' ? project.subtitleAr : project.subtitle}
@@ -223,9 +269,17 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
                 ).map((badge) => (
                   <span
                     key={badge}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-teal-400/25 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-200"
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold ${
+                      project.accentColor === 'cyan'
+                        ? 'border-cyan-400/25 bg-cyan-500/10 text-cyan-200'
+                        : 'border-teal-400/25 bg-teal-500/10 text-teal-200'
+                    }`}
                   >
-                    <ShieldCheck className="h-3.5 w-3.5 text-teal-300" />
+                    <ShieldCheck
+                      className={`h-3.5 w-3.5 ${
+                        project.accentColor === 'cyan' ? 'text-cyan-300' : 'text-teal-300'
+                      }`}
+                    />
                     {badge}
                   </span>
                 ))}
@@ -316,12 +370,45 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
             </div>
           </div>
 
+            {project.extensionMeta && (
+              <div className="glass-card rounded-xl p-4">
+                <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-cyan-300 uppercase">
+                  <Terminal className="h-3.5 w-3.5" />
+                  <span>{t.extensionMetaLabel}</span>
+                </div>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+                  <code className="rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-cyan-200">
+                    {project.extensionMeta.id}
+                  </code>
+                  <span className="rounded-md border border-white/10 bg-white/[0.05] px-2.5 py-1 font-semibold text-slate-200">
+                    {project.extensionMeta.version}
+                  </span>
+                  <span className="rounded-md border border-white/10 bg-white/[0.05] px-2.5 py-1 font-semibold text-slate-300">
+                    {project.extensionMeta.license}
+                  </span>
+                </div>
+              </div>
+            )}
+
           {/* Action Buttons */}
-          {(project.links.googlePlay ||
+          {(project.links.vsCodeMarketplace ||
+            project.links.googlePlay ||
             project.links.appStore ||
             project.links.website ||
             project.links.github) && (
             <div className="flex flex-wrap gap-3">
+              {project.links.vsCodeMarketplace && (
+                <a
+                  href={project.links.vsCodeMarketplace}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary-glow inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+                >
+                  <Blocks className="h-4 w-4" />
+                  <span>{TRANSLATIONS[lang].portfolio.installVsCode}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
               {project.links.googlePlay && (
                 <a
                   href={project.links.googlePlay}
@@ -363,7 +450,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ lang }) =>
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${
-                    !project.links.googlePlay && !project.links.website
+                    !project.links.vsCodeMarketplace &&
+                    !project.links.googlePlay &&
+                    !project.links.website
                       ? 'btn-primary-glow'
                       : 'btn-glass-secondary'
                   } inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white`}

@@ -1,4 +1,4 @@
-import { publicImageFolders, type ScannedAsset } from 'virtual:public-assets';
+import { publicImageFolders, publicResourceFiles, type ScannedAsset } from 'virtual:public-assets';
 
 export type EmaginRole = 'Cover' | 'Shared' | 'Client' | 'Engineer' | 'Admin';
 export type FlosyModule =
@@ -85,15 +85,40 @@ export function getProfileImageUrl(): string {
 
 export function getProjectCoverUrl(folderName?: string): string | null {
   if (!folderName) return null;
+  if (folderName === 'hive-schema-guard') {
+    const resPreview = publicResourceFiles.find((f) => f.name.toLowerCase().includes('preview'));
+    if (resPreview) return resPreview.url;
+  }
   const assets = publicImageFolders[folderName] ?? [];
   if (assets.length === 0) return null;
   const cover = assets.find((a) => a.name.toLowerCase().includes('cover'));
   return (cover ?? assets[0]).url;
 }
 
+export function getExtensionPreviewUrl(): string | null {
+  const fromResources = publicResourceFiles.find((f) => f.name.toLowerCase().includes('preview'));
+  if (fromResources) return fromResources.url;
+  const fromImages = (publicImageFolders['hive-schema-guard'] ?? []).find((f) =>
+    f.name.toLowerCase().includes('preview') || f.name.toLowerCase().includes('cover')
+  );
+  return fromImages?.url ?? null;
+}
+
+export function getExtensionIconUrl(): string | null {
+  const fromResources = publicResourceFiles.find((f) => f.name.toLowerCase().includes('icon'));
+  if (fromResources) return fromResources.url;
+  const fromImages = (publicImageFolders['hive-schema-guard'] ?? []).find((f) =>
+    f.name.toLowerCase().includes('icon')
+  );
+  return fromImages?.url ?? null;
+}
+
 export function getProjectGallery(folderName?: string): GalleryItem[] {
   if (!folderName) return [];
-  const assets = publicImageFolders[folderName] ?? [];
+  let assets = publicImageFolders[folderName] ?? [];
+  if (folderName === 'hive-schema-guard' && assets.length === 0) {
+    assets = publicResourceFiles.filter((f) => f.name.toLowerCase().includes('preview'));
+  }
   const isEmagin = folderName === 'emagin-app';
   const isFlosy = folderName === 'flosy';
 

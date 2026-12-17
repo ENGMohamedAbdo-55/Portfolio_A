@@ -64,7 +64,10 @@ function publicImagesScannerPlugin(): Plugin {
       }
     }
 
-    return `export const publicImageFolders = ${JSON.stringify(folders, null, 2)};`;
+    const resourcesRoot = path.resolve(rootDir, 'public', 'resources');
+    const resourceFiles = scanDirectoryImages(resourcesRoot, resourcesRoot, '/resources');
+
+    return `export const publicImageFolders = ${JSON.stringify(folders, null, 2)};\nexport const publicResourceFiles = ${JSON.stringify(resourceFiles, null, 2)};`;
   };
 
   let projectRoot = process.cwd();
@@ -86,7 +89,9 @@ function publicImagesScannerPlugin(): Plugin {
     },
     configureServer(server) {
       const imagesRoot = path.resolve(projectRoot, 'public', 'images');
+      const resourcesRoot = path.resolve(projectRoot, 'public', 'resources');
       server.watcher.add(imagesRoot);
+      server.watcher.add(resourcesRoot);
       const reloadVirtual = () => {
         const mod = server.moduleGraph.getModuleById(resolvedVirtualModuleId);
         if (mod) {

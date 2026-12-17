@@ -12,6 +12,7 @@ import {
   GraduationCap,
   CheckCircle2,
   Sparkles,
+  Blocks,
 } from 'lucide-react';
 import { PROJECTS, CERTIFICATES, TECH_STACK } from '../data/portfolioData';
 import { TRANSLATIONS, type Lang } from '../i18n/translations';
@@ -109,9 +110,15 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               transition={{ duration: 0.3 }}
               className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
             >
-              {PROJECTS.map((project, idx) => {
+              {PROJECTS.filter((project) => !project.extensionMeta).map((project, idx) => {
                 const coverUrl = getProjectCoverUrl(project.imagesFolder);
-                const primaryLink = project.links.googlePlay
+                const primaryLink = project.links.vsCodeMarketplace
+                  ? {
+                      label: t.vsCodeMarketplace,
+                      href: project.links.vsCodeMarketplace,
+                      Icon: Blocks,
+                    }
+                  : project.links.googlePlay
                   ? { label: t.googlePlay, href: project.links.googlePlay, Icon: Smartphone }
                   : project.links.website
                   ? { label: t.liveSite, href: project.links.website, Icon: ExternalLink }
@@ -126,7 +133,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.4, delay: idx * 0.06 }}
-                    className="glass-card glass-card-hover group flex flex-col overflow-hidden rounded-2xl"
+                    className={`glass-card glass-card-hover group flex flex-col overflow-hidden rounded-2xl ${
+                      project.accentColor === 'cyan'
+                        ? 'border-cyan-400/30 shadow-[0_10px_36px_-14px_rgba(56,189,248,0.28)]'
+                        : ''
+                    }`}
                   >
                     {/* Cover Image or Custom Preview */}
                     <Link
@@ -150,10 +161,24 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                         </div>
                       )}
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030014]/70 via-transparent to-transparent" />
-                      {project.featured && (
-                        <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 rounded-full border border-teal-400/45 bg-[#042f2e]/85 px-3 py-1 text-[11px] font-semibold text-teal-200 shadow-[0_0_20px_rgba(20,184,166,0.35)] backdrop-blur-md">
-                          <Sparkles className="h-3 w-3 text-teal-300" />
-                          {t.featuredBadge}
+                      {(project.publishedBadge || project.featured) && (
+                        <span
+                          className={`absolute top-3 start-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md ${
+                            project.publishedBadge
+                              ? 'border-cyan-400/45 bg-[#061c33]/90 text-cyan-200 shadow-[0_0_20px_rgba(56,189,248,0.35)]'
+                              : 'border-teal-400/45 bg-[#042f2e]/85 text-teal-200 shadow-[0_0_20px_rgba(20,184,166,0.35)]'
+                          }`}
+                        >
+                          <Sparkles
+                            className={`h-3 w-3 ${
+                              project.publishedBadge ? 'text-cyan-300' : 'text-teal-300'
+                            }`}
+                          />
+                          {project.publishedBadge
+                            ? lang === 'ar'
+                              ? project.publishedBadgeAr
+                              : project.publishedBadge
+                            : t.featuredBadge}
                         </span>
                       )}
                     </Link>
@@ -166,7 +191,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                         </h3>
                         <span
                           className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                            project.accentColor === 'teal'
+                            project.accentColor === 'cyan'
+                              ? 'border-cyan-400/30 bg-cyan-500/15 text-cyan-200'
+                              : project.accentColor === 'teal'
                               ? 'border-teal-400/30 bg-teal-500/15 text-teal-200'
                               : 'border-purple-400/25 bg-purple-500/10 text-purple-200'
                           }`}
