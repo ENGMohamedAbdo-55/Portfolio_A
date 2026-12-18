@@ -25,7 +25,7 @@ export const TRANSLATIONS = {
       downloadCv: 'Download CV',
       viewProjects: 'View Projects',
       stats: {
-        projectsNumber: '7',
+        projectsNumber: '5',
         projectsTitle: 'TOTAL PROJECTS',
         projectsSub: 'Mobile & Web solutions crafted',
         certsNumber: '5',
@@ -142,7 +142,7 @@ export const TRANSLATIONS = {
       downloadCv: 'تحميل السيرة الذاتية',
       viewProjects: 'عرض المشاريع',
       stats: {
-        projectsNumber: '7',
+        projectsNumber: '5',
         projectsTitle: 'إجمالي المشاريع',
         projectsSub: 'تطبيقات موبايل ومنصات ويب',
         certsNumber: '5',
